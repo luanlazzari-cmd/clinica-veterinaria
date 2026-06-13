@@ -1,22 +1,22 @@
 import { Animal } from "./Animal";
 
 export class Consulta {
-  id: number;
-  animal: Animal;
-  veterinario: string;
-  dataHora: Date;
-  status: string;
-  motivoCancelamento?: string;
-  valorConsulta: number;
-  formaPagamento?: string;
-  pago: boolean;
+  private id: number;
+  private animal: Animal;
+  private veterinario: string;
+  private dataHora: Date;
+  private status: string;
+  private motivoCancelamento?: string;
+  private valorConsulta: number;
+  private formaPagamento?: string;
+  private pago: boolean;
 
   constructor(
     id: number,
     animal: Animal,
     veterinario: string,
     dataHora: Date,
-    valorConsulta: number
+    valorConsulta: number,
   ) {
     try {
       if (animal === null) throw new Error("animal nulo");
@@ -36,12 +36,44 @@ export class Consulta {
     this.pago = false;
   }
 
+  getId(): number {
+    return this.id;
+  }
+
+  getAnimal(): Animal {
+    return this.animal;
+  }
+
+  getVeterinario(): string {
+    return this.veterinario;
+  }
+
+  getDataHora(): Date {
+    return this.dataHora;
+  }
+
+  getStatus(): string {
+    return this.status;
+  }
+
+  getMotivoCancelamento(): string | undefined {
+    return this.motivoCancelamento;
+  }
+
+  getValorConsulta(): number {
+    return this.valorConsulta;
+  }
+
+  getFormaPagamento(): string | undefined {
+    return this.formaPagamento;
+  }
+
+  isPago(): boolean {
+    return this.pago;
+  }
+
   registrarPagamento(forma: string): void {
-    if (
-      forma === "pix" ||
-      forma === "cartao" ||
-      forma === "dinheiro"
-    ) {
+    if (forma === "pix" || forma === "cartao" || forma === "dinheiro") {
       this.formaPagamento = forma;
       this.pago = true;
     } else {
@@ -54,12 +86,16 @@ export class Consulta {
     this.motivoCancelamento = motivo;
   }
 
+  finalizar(): void {
+    this.status = "finalizada";
+  }
+
   imprimirResumo(): void {
     console.log(
       "[Consulta #" +
         this.id +
         "] " +
-        this.animal.nome +
+        this.animal.getNome() +
         " | Vet: " +
         this.veterinario +
         " | Status: " +
@@ -67,7 +103,7 @@ export class Consulta {
         " | Valor: R$" +
         this.valorConsulta +
         " | Pago: " +
-        (this.pago ? "Sim" : "Não")
+        (this.pago ? "Sim" : "Não"),
     );
   }
 }

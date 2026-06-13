@@ -2,10 +2,10 @@ import { Pessoa } from "./Pessoa";
 import { Consulta } from "./Consulta";
 
 export class Veterinario extends Pessoa {
-  crmv: string;
-  especialidade: string;
-  historicoConsultas: Consulta[] = [];
-  disponivel: boolean = true;
+  private crmv: string;
+  private especialidade: string;
+  private historicoConsultas: Consulta[] = [];
+  private disponivel: boolean = true;
 
   constructor(
     nome: string,
@@ -13,11 +13,27 @@ export class Veterinario extends Pessoa {
     telefone: string,
     email: string,
     crmv: string,
-    especialidade: string
+    especialidade: string,
   ) {
     super(nome, cpf, telefone, email);
     this.crmv = crmv;
     this.especialidade = especialidade;
+  }
+
+  getCrmv(): string {
+    return this.crmv;
+  }
+
+  getEspecialidade(): string {
+    return this.especialidade;
+  }
+
+  getHistoricoConsultas(): Consulta[] {
+    return [...this.historicoConsultas];
+  }
+
+  isDisponivel(): boolean {
+    return this.disponivel;
   }
 
   calcularValorConsulta(tipoConsulta: string): number {
@@ -33,7 +49,7 @@ export class Veterinario extends Pessoa {
   }
 
   finalizarConsulta(c: Consulta): void {
-    c.status = "finalizada";
+    c.finalizar();
     this.historicoConsultas.push(c);
     this.disponivel = true;
   }

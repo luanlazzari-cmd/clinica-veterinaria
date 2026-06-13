@@ -2,24 +2,24 @@ type Especie = "cachorro" | "gato" | "passaro" | "reptil";
 type Porte = "pequeno" | "medio" | "grande";
 
 export class Animal {
-  nome: string;
-  idade: number;
-  peso: number;
-  especie: string;
-  porte: string;
-  nomeDono: string;
-  telefoneDono: string;
-  cpfDono: string;
+  private nome: string;
+  private idade: number;
+  private peso: number;
+  private especie: Especie;
+  private porte: Porte;
+  private nomeDono: string;
+  private telefoneDono: string;
+  private cpfDono: string;
 
   constructor(
     nome: string,
     idade: number,
     peso: number,
-    especie: string,
-    porte: string,
+    especie: Especie,
+    porte: Porte,
     nomeDono: string,
     telefoneDono: string,
-    cpfDono: string
+    cpfDono: string,
   ) {
     this.nome = nome;
     this.idade = idade;
@@ -31,12 +31,46 @@ export class Animal {
     this.cpfDono = cpfDono;
   }
 
+  getNome(): string {
+    return this.nome;
+  }
+
+  getIdade(): number {
+    return this.idade;
+  }
+
+  getPeso(): number {
+    return this.peso;
+  }
+
+  getEspecie(): Especie {
+    return this.especie;
+  }
+
+  getPorte(): Porte {
+    return this.porte;
+  }
+
+  getNomeDono(): string {
+    return this.nomeDono;
+  }
+
+  getTelefoneDono(): string {
+    return this.telefoneDono;
+  }
+
+  getCpfDono(): string {
+    return this.cpfDono;
+  }
+
   getCategoriaVacina(): string {
     if (this.especie === "cachorro") {
       if (this.porte === "pequeno") return "V8-pequeno";
       if (this.porte === "medio") return "V8-medio";
       return "V10-grande";
-    } else if (this.especie === "gato") {
+    }
+
+    if (this.especie === "gato") {
       return "V4-felino";
     }
 
@@ -56,7 +90,7 @@ export class Animal {
         " | CPF: " +
         this.cpfDono +
         " | Tel: " +
-        this.telefoneDono
+        this.telefoneDono,
     );
     console.log("=====================================");
   }
