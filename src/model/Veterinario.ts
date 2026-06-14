@@ -1,9 +1,12 @@
 import { Pessoa } from "./Pessoa";
 import { Consulta } from "./Consulta";
 
+export type EspecialidadeVet = "clinico" | "cirurgiao";
+export type TipoConsulta = "rotina" | "emergencia";
+
 export class Veterinario extends Pessoa {
   private _crmv: string;
-  private _especialidade: string;
+  private _especialidade: EspecialidadeVet;
   private _historicoConsultas: Consulta[] = [];
   private _disponivel: boolean = true;
 
@@ -11,7 +14,7 @@ export class Veterinario extends Pessoa {
     return this._crmv;
   }
   
-  public get especialidade(): string {
+  public get especialidade(): EspecialidadeVet {
     return this._especialidade;
   }
   
@@ -35,7 +38,7 @@ export class Veterinario extends Pessoa {
     telefone: string,
     email: string,
     crmv: string,
-    especialidade: string
+    especialidade: EspecialidadeVet
   ) {
     super(nome, cpf, telefone, email);
 
@@ -46,7 +49,7 @@ export class Veterinario extends Pessoa {
     this._especialidade = especialidade;
   }
 
-  calcularValorConsulta(tipoConsulta: string): number {
+  calcularValorConsulta(tipoConsulta: TipoConsulta): number {
     if (this._especialidade === "clinico") {
       if (tipoConsulta === "rotina") return 150.0;
       if (tipoConsulta === "emergencia") return 300.0;

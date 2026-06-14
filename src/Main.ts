@@ -67,7 +67,7 @@ class Main {
     c1.registrarPagamento("pix");
 
     try {
-      c2.registrarPagamento("Cartao");
+      c2.registrarPagamento("cartao");
     } catch (e) {
       console.log("Erro no pagamento: " + (e as Error).message);
     }

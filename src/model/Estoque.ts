@@ -1,7 +1,9 @@
+export type TipoMedicamento = "antibiotico" | "anti-inflamatorio" | "vacina" | "analgesico" | "pomada";
+
 //Classe medicamento é declarada fora para o TypeScript aceitar o encapsulamento como private
 class Medicamento {
     private _nome: string;
-    private _tipo: string;
+    private _tipo: TipoMedicamento;
     private _preco: number;
     private _quantidade: number;
     private _validade: string;
@@ -10,7 +12,7 @@ class Medicamento {
       return this._nome;
     }
     
-    public get tipo(): string {
+    public get tipo(): TipoMedicamento {
       return this._tipo;
     }
     
@@ -36,7 +38,7 @@ class Medicamento {
 
     constructor(
       nome: string,
-      tipo: string,
+      tipo: TipoMedicamento,
       preco: number,
       quantidade: number,
       validade: string

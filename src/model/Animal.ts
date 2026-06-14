@@ -1,12 +1,12 @@
 type Especie = "cachorro" | "gato" | "passaro" | "reptil";
-type Porte = "pequeno" | "medio" | "grande";
+export type Porte = "pequeno" | "medio" | "grande";
 
 export class Animal {
   private _nome: string;
   private _idade: number;
   private _peso: number;
-  private _especie: string;
-  private _porte: string;
+  private _especie: Especie;
+  private _porte: Porte;
   private _nomeDono: string;
   private _telefoneDono: string;
   private _cpfDono: string;
@@ -32,11 +32,11 @@ export class Animal {
     this._peso = value;
   }
   
-  public get especie(): string {
+  public get especie(): Especie {
     return this._especie;
   }
   
-  public get porte(): string {
+  public get porte(): Porte {
     return this._porte;
   }
   
@@ -59,8 +59,8 @@ export class Animal {
     nome: string,
     idade: number,
     peso: number,
-    especie: string,
-    porte: string,
+    especie: Especie,
+    porte: Porte,
     nomeDono: string,
     telefoneDono: string,
     cpfDono: string

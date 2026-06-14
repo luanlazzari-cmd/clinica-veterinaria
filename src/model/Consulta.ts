@@ -1,14 +1,17 @@
 import { Animal } from "./Animal";
 
+type Status = "agendada" | "cancelada" | "finalizada";
+type MetodoPagamento = "dinheiro" | "pix" | "cartao";
+
 export class Consulta {
   private _id: number;
   private _animal: Animal;
   private _veterinario: string;
   private _dataHora: Date;
-  private _status: string;
+  private _status: Status;
   private _motivoCancelamento?: string | undefined;
   private _valorConsulta: number;
-  private _formaPagamento?: string | undefined;
+  private _formaPagamento: MetodoPagamento | undefined;
   private _pago: boolean;
 
   public get id(): number {
@@ -27,7 +30,7 @@ export class Consulta {
     return this._dataHora;
   }
 
-  public get status(): string {
+  public get status(): Status {
     return this._status;
   }
   
@@ -39,7 +42,7 @@ export class Consulta {
     return this._valorConsulta;
   }
 
-  public get formaPagamento(): string | undefined {
+  public get formaPagamento(): MetodoPagamento | undefined {
     return this._formaPagamento;
   }
 
@@ -72,21 +75,13 @@ export class Consulta {
     this._pago = false;
   }
 
-  registrarPagamento(forma: string): void {
+  registrarPagamento(forma: MetodoPagamento): void {
     if (this._pago) {
       throw new Error("Esta consulta já foi paga.");
     }
 
-    if (
-      forma === "pix" ||
-      forma === "cartao" ||
-      forma === "dinheiro"
-    ) {
       this._formaPagamento = forma;
       this._pago = true;
-    } else {
-      throw new Error("Forma de pagamento inválida: " + forma);
-    }
   }
 
   cancelar(motivo: string): void {
