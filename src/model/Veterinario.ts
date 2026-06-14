@@ -2,10 +2,32 @@ import { Pessoa } from "./Pessoa";
 import { Consulta } from "./Consulta";
 
 export class Veterinario extends Pessoa {
-  crmv: string;
-  especialidade: string;
-  historicoConsultas: Consulta[] = [];
-  disponivel: boolean = true;
+  private _crmv: string;
+  private _especialidade: string;
+  private _historicoConsultas: Consulta[] = [];
+  private _disponivel: boolean = true;
+
+  public get crmv(): string {
+    return this._crmv;
+  }
+  
+  public get especialidade(): string {
+    return this._especialidade;
+  }
+  
+  //retorna uma cópia segura
+  public get historicoConsultas(): Consulta[] {
+    return [...this._historicoConsultas];
+  }
+
+  public get disponivel(): boolean {
+    return this._disponivel;
+  }
+
+  // Permite alterar a disponibilidade de forma encapsulada
+  public set disponivel(value: boolean) {
+    this._disponivel = value;
+  }
 
   constructor(
     nome: string,
@@ -16,15 +38,19 @@ export class Veterinario extends Pessoa {
     especialidade: string
   ) {
     super(nome, cpf, telefone, email);
-    this.crmv = crmv;
-    this.especialidade = especialidade;
+
+    if (!crmv || crmv.trim().length === 0) throw new Error("CRMV obrigatório");
+    if (!especialidade || especialidade.trim().length === 0) throw new Error("Especialidade obrigatória");
+
+    this._crmv = crmv;
+    this._especialidade = especialidade;
   }
 
   calcularValorConsulta(tipoConsulta: string): number {
-    if (this.especialidade === "clinico") {
+    if (this._especialidade === "clinico") {
       if (tipoConsulta === "rotina") return 150.0;
       if (tipoConsulta === "emergencia") return 300.0;
-    } else if (this.especialidade === "cirurgiao") {
+    } else if (this._especialidade === "cirurgiao") {
       if (tipoConsulta === "rotina") return 250.0;
       if (tipoConsulta === "emergencia") return 500.0;
     }
@@ -33,8 +59,10 @@ export class Veterinario extends Pessoa {
   }
 
   finalizarConsulta(c: Consulta): void {
-    c.status = "finalizada";
-    this.historicoConsultas.push(c);
-    this.disponivel = true;
+    if (!c) throw new Error("Consulta inválida");
+
+    c.finalizar(); //agora respeita o encapsulamento de Consulta
+    this._historicoConsultas.push(c);
+    this._disponivel = true;
   }
 }
