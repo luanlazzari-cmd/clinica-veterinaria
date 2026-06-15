@@ -11,7 +11,7 @@ export class Estoque {
       tipo: string,
       preco: number,
       quantidade: number,
-      validade: string
+      validade: string,
     ) {
       this.nome = nome;
       this.tipo = tipo;
@@ -46,7 +46,7 @@ export class Estoque {
   }
 
   getItens(): InstanceType<typeof Estoque.Medicamento>[] {
-    return this.itens;
+    return [...this.itens];
   }
 
   imprimirEstoque(): void {
@@ -61,7 +61,7 @@ export class Estoque {
           " | Validade: " +
           m.validade +
           " | R$" +
-          m.preco
+          m.preco,
       );
     }
   }
