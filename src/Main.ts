@@ -1,3 +1,6 @@
+import { Porte } from "./model/enums/Porte";
+import { FormaPagamento } from "./model/enums/FormaPagamento";
+import { EspecialidadeVeterinario } from "./model/enums/EspecialidadeVeterinario";
 import { ClinicaService } from "./service/ClinicaService";
 import { Veterinario } from "./model/Veterinario";
 import { Cachorro } from "./model/Cachorro";
@@ -16,7 +19,7 @@ class Main {
       "51999990001",
       "carlos@clinica.com",
       "CRMV-1234",
-      "clinico"
+      EspecialidadeVeterinario.Clinico,
     );
     const v2 = new Veterinario(
       "Dra. Ana",
@@ -24,7 +27,7 @@ class Main {
       "51999990002",
       "ana@clinica.com",
       "CRMV-5678",
-      "cirurgiao"
+      EspecialidadeVeterinario.Cirurgiao,
     );
 
     clinica.veterinarios.push(v1);
@@ -35,12 +38,12 @@ class Main {
       "Rex",
       3,
       12.5,
-      "grande",
+      Porte.Grande,
       "Labrador",
       false,
       "João Silva",
       "51988880001",
-      "11122233344"
+      "11122233344",
     );
 
     const cat = new Gato(
@@ -51,7 +54,7 @@ class Main {
       "curta",
       "Maria Souza",
       "51988880002",
-      "55566677788"
+      "55566677788",
     );
 
     clinica.animais.push(dog);
@@ -62,10 +65,10 @@ class Main {
     const c2 = clinica.agendarConsulta("Mimi", "Dra. Ana", new Date());
 
     // ---- Pagamento -------------------------------------------------------
-    c1.registrarPagamento("pix");
+    c1.registrarPagamento(FormaPagamento.Pix);
 
     try {
-      c2.registrarPagamento("Cartao");
+      c2.registrarPagamento(FormaPagamento.Cartao);
     } catch (e) {
       console.log("Erro no pagamento: " + (e as Error).message);
     }
@@ -88,7 +91,7 @@ class Main {
       "antibiotico",
       25.0,
       4,
-      "2025-12-01"
+      "2025-12-01",
     );
     estoque.adicionar(med);
 

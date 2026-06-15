@@ -1,3 +1,5 @@
+import { StatusConsulta } from "./enums/StatusConsulta";
+import { FormaPagamento } from "./enums/FormaPagamento";
 import { Animal } from "./Animal";
 
 export class Consulta {
@@ -5,10 +7,10 @@ export class Consulta {
   animal: Animal;
   veterinario: string;
   dataHora: Date;
-  status: string;
+  status: StatusConsulta;
   motivoCancelamento?: string;
   valorConsulta: number;
-  formaPagamento?: string;
+  formaPagamento?: FormaPagamento;
   pago: boolean;
 
   constructor(
@@ -16,7 +18,7 @@ export class Consulta {
     animal: Animal,
     veterinario: string,
     dataHora: Date,
-    valorConsulta: number
+    valorConsulta: number,
   ) {
     try {
       if (animal === null) throw new Error("animal nulo");
@@ -32,25 +34,17 @@ export class Consulta {
     this.veterinario = veterinario;
     this.dataHora = dataHora;
     this.valorConsulta = valorConsulta;
-    this.status = "agendada";
+    this.status = StatusConsulta.Agendada;
     this.pago = false;
   }
 
-  registrarPagamento(forma: string): void {
-    if (
-      forma === "pix" ||
-      forma === "cartao" ||
-      forma === "dinheiro"
-    ) {
-      this.formaPagamento = forma;
-      this.pago = true;
-    } else {
-      throw new Error("Forma de pagamento inválida: " + forma);
-    }
+  registrarPagamento(forma: FormaPagamento): void {
+    this.formaPagamento = forma;
+    this.pago = true;
   }
 
   cancelar(motivo: string): void {
-    this.status = "cancelada";
+    this.status = StatusConsulta.Cancelada;
     this.motivoCancelamento = motivo;
   }
 
@@ -67,7 +61,7 @@ export class Consulta {
         " | Valor: R$" +
         this.valorConsulta +
         " | Pago: " +
-        (this.pago ? "Sim" : "Não")
+        (this.pago ? "Sim" : "Não"),
     );
   }
 }
