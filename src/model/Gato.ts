@@ -1,8 +1,19 @@
-import { Animal } from "./Animal";
+import { Animal, Porte } from "./Animal";
 
 export class Gato extends Animal {
-  ehCastrado: boolean;
-  pelagem: string;
+  private _ehCastrado: boolean;
+  private _pelagem: string;
+  
+  public get ehCastrado(): boolean {
+    return this._ehCastrado;
+  }
+  public set ehCastrado(value: boolean) {
+    this._ehCastrado = value;
+  }
+  
+  public get pelagem(): string {
+    return this._pelagem;
+  }
 
   constructor(
     nome: string,
@@ -14,8 +25,10 @@ export class Gato extends Animal {
     telefoneDono: string,
     cpfDono: string
   ) {
-    super(nome, idade, peso, "gato", "pequeno", nomeDono, telefoneDono, cpfDono);
-    this.ehCastrado = ehCastrado;
-    this.pelagem = pelagem;
+    const portePadrao: Porte = "pequeno"
+
+    super(nome, idade, peso, "gato", portePadrao, nomeDono, telefoneDono, cpfDono);
+    this._ehCastrado = ehCastrado;
+    this._pelagem = pelagem;
   }
 }

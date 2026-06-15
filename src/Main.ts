@@ -27,8 +27,9 @@ class Main {
       "cirurgiao"
     );
 
-    clinica.veterinarios.push(v1);
-    clinica.veterinarios.push(v2);
+    //Usa os métodos de cadastro oficiais do serviço, não o .push() direto
+    clinica.cadastrarVeterinario(v1);
+    clinica.cadastrarVeterinario(v2);
 
     // ---- Cadastro de animais ---------------------------------------------
     const dog = new Cachorro(
@@ -54,8 +55,9 @@ class Main {
       "55566677788"
     );
 
-    clinica.animais.push(dog);
-    clinica.animais.push(cat);
+    //Usa os métodos de cadastro oficiais do serviço, não o .push() direto
+    clinica.cadastrarAnimal(dog);
+    clinica.cadastrarAnimal(cat);
 
     // ---- Agendamento -----------------------------------------------------
     const c1 = clinica.agendarConsulta("Rex", "Dr. Carlos", new Date());
@@ -65,7 +67,7 @@ class Main {
     c1.registrarPagamento("pix");
 
     try {
-      c2.registrarPagamento("Cartao");
+      c2.registrarPagamento("cartao");
     } catch (e) {
       console.log("Erro no pagamento: " + (e as Error).message);
     }
@@ -94,8 +96,10 @@ class Main {
 
     estoque.alertarEstoqueBaixo();
 
+    //Teste de encapsulamento: Tentando apagar o estoque por fora
     estoque.getItens().splice(0);
-    console.log("Itens após clear externo: " + estoque.itens.length);
+    //Agora acessamos o tamanho da lista pelo getItens().length, já que "itens" virou "_itens" (privado)
+    console.log("Itens após tentativa de clear externo: " + estoque.getItens().length);
 
     // ---- Relatórios ------------------------------------------------------
     clinica.gerarRelatorioConsultas();
