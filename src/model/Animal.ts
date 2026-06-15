@@ -19,7 +19,7 @@ export class Animal {
     porte: string,
     nomeDono: string,
     telefoneDono: string,
-    cpfDono: string
+    cpfDono: string,
   ) {
     this.nome = nome;
     this.idade = idade;
@@ -43,21 +43,31 @@ export class Animal {
     return "";
   }
 
-  imprimirFicha(): void {
-    console.log("========== FICHA DO ANIMAL ==========");
-    console.log("Nome   : " + this.nome);
-    console.log("Espécie: " + this.especie);
-    console.log("Porte  : " + this.porte);
-    console.log("Peso   : " + this.peso + " kg");
-    console.log("Idade  : " + this.idade + " anos");
-    console.log(
+  gerarFicha(): string {
+    return (
+      "========== FICHA DO ANIMAL ==========\n" +
+      "Nome   : " +
+      this.nome +
+      "\n" +
+      "Espécie: " +
+      this.especie +
+      "\n" +
+      "Porte  : " +
+      this.porte +
+      "\n" +
+      "Peso   : " +
+      this.peso +
+      " kg\n" +
+      "Idade  : " +
+      this.idade +
+      " anos\n" +
       "Dono   : " +
-        this.nomeDono +
-        " | CPF: " +
-        this.cpfDono +
-        " | Tel: " +
-        this.telefoneDono
+      this.nomeDono +
+      " | CPF: " +
+      this.cpfDono +
+      " | Tel: " +
+      this.telefoneDono +
+      "\n====================================="
     );
-    console.log("=====================================");
   }
 }

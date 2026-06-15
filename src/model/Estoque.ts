@@ -11,7 +11,7 @@ export class Estoque {
       tipo: string,
       preco: number,
       quantidade: number,
-      validade: string
+      validade: string,
     ) {
       this.nome = nome;
       this.tipo = tipo;
@@ -49,28 +49,35 @@ export class Estoque {
     return this.itens;
   }
 
-  imprimirEstoque(): void {
-    console.log("===== ESTOQUE =====");
+  gerarRelatorioEstoque(): string {
+    let texto = "===== ESTOQUE =====";
+
     for (const m of this.itens) {
-      console.log(
+      texto +=
+        "\n" +
         m.nome +
-          " | " +
-          m.tipo +
-          " | Qtd: " +
-          m.quantidade +
-          " | Validade: " +
-          m.validade +
-          " | R$" +
-          m.preco
-      );
+        " | " +
+        m.tipo +
+        " | Qtd: " +
+        m.quantidade +
+        " | Validade: " +
+        m.validade +
+        " | R$" +
+        m.preco;
     }
+
+    return texto;
   }
 
-  alertarEstoqueBaixo(): void {
+  gerarAlertasEstoqueBaixo(): string[] {
+    const alertas: string[] = [];
+
     for (const m of this.itens) {
       if (m.quantidade < 5) {
-        console.log("ALERTA: estoque baixo para " + m.nome);
+        alertas.push("ALERTA: estoque baixo para " + m.nome);
       }
     }
+
+    return alertas;
   }
 }
