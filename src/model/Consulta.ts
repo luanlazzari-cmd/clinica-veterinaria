@@ -16,15 +16,18 @@ export class Consulta {
     animal: Animal,
     veterinario: string,
     dataHora: Date,
-    valorConsulta: number
+    valorConsulta: number,
   ) {
-    try {
-      if (animal === null) throw new Error("animal nulo");
-      if (valorConsulta < 0) throw new Error("valor negativo");
-      if (veterinario === null || veterinario.length === 0)
-        throw new Error("sem veterinário");
-    } catch (e) {
-      console.log("Aviso: " + (e as Error).message);
+    if (!animal) {
+      throw new Error("Animal é obrigatório");
+    }
+
+    if (!veterinario || veterinario.trim().length === 0) {
+      throw new Error("Veterinário é obrigatório");
+    }
+
+    if (valorConsulta < 0) {
+      throw new Error("Valor da consulta não pode ser negativo");
     }
 
     this.id = id;
@@ -37,11 +40,7 @@ export class Consulta {
   }
 
   registrarPagamento(forma: string): void {
-    if (
-      forma === "pix" ||
-      forma === "cartao" ||
-      forma === "dinheiro"
-    ) {
+    if (forma === "pix" || forma === "cartao" || forma === "dinheiro") {
       this.formaPagamento = forma;
       this.pago = true;
     } else {
@@ -67,7 +66,7 @@ export class Consulta {
         " | Valor: R$" +
         this.valorConsulta +
         " | Pago: " +
-        (this.pago ? "Sim" : "Não")
+        (this.pago ? "Sim" : "Não"),
     );
   }
 }
