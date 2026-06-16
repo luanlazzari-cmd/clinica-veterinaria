@@ -1,15 +1,36 @@
 import { Animal } from "./Animal";
 
 export class Consulta {
-  id: number;
-  animal: Animal;
-  veterinario: string;
-  dataHora: Date;
-  status: string;
-  motivoCancelamento?: string;
-  valorConsulta: number;
-  formaPagamento?: string;
-  pago: boolean;
+  private id: number;
+  private animal: Animal;
+  private veterinario: string;
+  private dataHora: Date;
+  private status: string;
+  private motivoCancelamento?: string;
+  private valorConsulta: number;
+  private formaPagamento?: string;
+  private pago: boolean;
+
+  public getId(): number{
+    return this.id
+  }
+
+  public getAnimal(): Animal{
+    return this.animal
+  }
+
+ public getValorConsulta(): number{
+    return this.valorConsulta
+  }
+
+  
+ public getPago(): boolean{
+    return this.pago
+  }
+ 
+ public setStatus(value: string) {
+   this.status = value
+  }
 
   constructor(
     id: number,
@@ -17,7 +38,8 @@ export class Consulta {
     veterinario: string,
     dataHora: Date,
     valorConsulta: number
-  ) {
+  ) 
+  {
     try {
       if (animal === null) throw new Error("animal nulo");
       if (valorConsulta < 0) throw new Error("valor negativo");
@@ -59,7 +81,7 @@ export class Consulta {
       "[Consulta #" +
         this.id +
         "] " +
-        this.animal.nome +
+        this.animal.getNome +
         " | Vet: " +
         this.veterinario +
         " | Status: " +
