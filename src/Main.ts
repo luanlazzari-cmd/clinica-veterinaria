@@ -1,9 +1,8 @@
 import { ClinicaService } from "./service/ClinicaService";
 import { Veterinario } from "./model/Veterinario";
-import { Cachorro } from "./model/Cachorro";
-import { Gato } from "./model/Gato";
 import { Prontuario } from "./model/Prontuario";
 import { Estoque } from "./model/Estoque";
+import { Animal } from "./model/Animal";
 
 class Main {
   static main(): void {
@@ -32,27 +31,34 @@ class Main {
     clinica.cadastrarVeterinario(v2);
 
     // ---- Cadastro de animais ---------------------------------------------
-    const dog = new Cachorro(
+    const dog = new Animal(
       "Rex",
       3,
       12.5,
+      "cachorro",
       "grande",
-      "Labrador",
-      false,
       "João Silva",
       "51988880001",
-      "11122233344"
+      "11122233344",
+      {
+        raca: "Labrador",
+        vacinado: false
+      }
     );
 
-    const cat = new Gato(
+    const cat = new Animal(
       "Mimi",
       2,
       4.0,
-      true,
-      "curta",
+      "gato",
+      "pequeno",
       "Maria Souza",
       "51988880002",
-      "55566677788"
+      "55566677788",
+      {
+        ehCastrado: true,
+        pelagem: "curta"
+      }
     );
 
     //Usa os métodos de cadastro oficiais do serviço, não o .push() direto
