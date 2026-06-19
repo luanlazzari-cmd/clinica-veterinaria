@@ -10,18 +10,14 @@ export class Estoque {
   darBaixa(nomeMedicamento: string, quantidade: number): boolean {
     for (const m of this._itens) {
       if (m.nome === nomeMedicamento) {
-        try {
           if (m.quantidade < quantidade) {
-            throw new Error("Estoque insuficiente");
+            return false;
           }
           m.quantidade -= quantidade;
           return true;
-        } catch (e) {
-          return false;
-        }
+        } 
       }
-    }
-
+      
     return false;
   }
 

@@ -57,14 +57,15 @@ export class Consulta {
     dataHora: Date,
     valorConsulta: number
   ) {
-    try {
-      if (animal === null) throw new Error("Animal não pode ser nulo");
-      if (valorConsulta < 0) throw new Error("Valor da consulta não pode ser negativo");
-      if (!veterinario || veterinario.trim().length === 0)
+      if (!animal) {
+        throw new Error("Animal não pode ser nulo");
+        }
+      if (valorConsulta < 0) {
+        throw new Error("Valor da consulta não pode ser negativo");
+      }
+      if (!veterinario || veterinario.trim().length === 0) {
         throw new Error("Veterinário é obrigatório");
-    } catch (e) {
-      console.log("Aviso: " + (e as Error).message);
-    }
+        }
 
     this._id = id;
     this._animal = animal;
