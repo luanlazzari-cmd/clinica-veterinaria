@@ -3,13 +3,17 @@ import { Animal } from "./Animal";
 interface Registravel {
   registrar(): void;
   atualizar(): void;
-  deletar(): void;
+}
+
+interface Imprimivel {
   imprimir(): void;
-  exportarCSV(): void;
+}
+
+interface EnviavelEmail {
   enviarEmail(): void;
 }
 
-export class Prontuario implements Registravel {
+export class Prontuario implements Registravel, Imprimivel, EnviavelEmail {
   private _id: number;
   private _animal: Animal;
   private _observacoes: string[] = [];
@@ -74,9 +78,6 @@ export class Prontuario implements Registravel {
     console.log("Prontuário atualizado.");
   }
 
-  deletar(): void {
-  }
-
   imprimir(): void {
     console.log(
       "Prontuário #" +
@@ -86,10 +87,6 @@ export class Prontuario implements Registravel {
         " | Diagnóstico: " +
         this.diagnostico
     );
-  }
-
-  exportarCSV(): void {
-
   }
 
   enviarEmail(): void {
