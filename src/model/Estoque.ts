@@ -1,57 +1,34 @@
+import { Medicamento } from "./Medicamento";
+
 export class Estoque {
-  static Medicamento = class {
-    nome: string;
-    tipo: string;
-    preco: number;
-    quantidade: number;
-    validade: string;
+  private _itens: Medicamento[] = [];
 
-    constructor(
-      nome: string,
-      tipo: string,
-      preco: number,
-      quantidade: number,
-      validade: string
-    ) {
-      this.nome = nome;
-      this.tipo = tipo;
-      this.preco = preco;
-      this.quantidade = quantidade;
-      this.validade = validade;
-    }
-  };
-
-  itens: InstanceType<typeof Estoque.Medicamento>[] = [];
-
-  adicionar(m: InstanceType<typeof Estoque.Medicamento>): void {
-    this.itens.push(m);
+  adicionar(medicamento: Medicamento): void {
+    this._itens.push(medicamento);
   }
 
-  darBaixa(nomeMedicamento: string, qtd: number): boolean {
-    for (const m of this.itens) {
+  darBaixa(nomeMedicamento: string, quantidade: number): boolean {
+    for (const m of this._itens) {
       if (m.nome === nomeMedicamento) {
-        try {
-          if (m.quantidade < qtd) {
-            throw new Error("Estoque insuficiente");
+          if (m.quantidade < quantidade) {
+            return false;
           }
-          m.quantidade -= qtd;
+          m.quantidade -= quantidade;
           return true;
-        } catch (e) {
-          return false;
-        }
+        } 
       }
-    }
-
+      
     return false;
   }
 
-  getItens(): InstanceType<typeof Estoque.Medicamento>[] {
-    return this.itens;
+  getItens(): Medicamento[] {
+    //Retorna uma cópia para o mundo externo não destruir o estoque real
+    return [...this._itens];
   }
 
   imprimirEstoque(): void {
     console.log("===== ESTOQUE =====");
-    for (const m of this.itens) {
+    for (const m of this._itens) {
       console.log(
         m.nome +
           " | " +
@@ -61,13 +38,13 @@ export class Estoque {
           " | Validade: " +
           m.validade +
           " | R$" +
-          m.preco
+          m.preco,
       );
     }
   }
 
   alertarEstoqueBaixo(): void {
-    for (const m of this.itens) {
+    for (const m of this._itens) {
       if (m.quantidade < 5) {
         console.log("ALERTA: estoque baixo para " + m.nome);
       }
