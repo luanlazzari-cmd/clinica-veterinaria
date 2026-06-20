@@ -1,15 +1,20 @@
 import { ClinicaService } from "./service/ClinicaService";
 import { Veterinario } from "./model/Veterinario";
-import { Cachorro } from "./model/Cachorro";
-import { Gato } from "./model/Gato";
+import { Animal } from "./model/Animal";
 import { Prontuario } from "./model/Prontuario";
 import { Estoque } from "./model/Estoque";
+import { Medicamento } from "./model/Medicamento";
+import { ConsoleSMSService } from "./service/NotificationService";
+import { DescontoService } from "./service/DescontoService";
 
 class Main {
   static main(): void {
-    const clinica = new ClinicaService();
+    const smsService = new ConsoleSMSService();
+    const clinica = new ClinicaService(smsService);
+    const descontoService = new DescontoService();
 
-    // ---- Cadastro de veterinários ----------------------------------------
+    console.log("=== INICIALIZANDO CLÍNICA RESTRUTURADA ===\n");
+
     const v1 = new Veterinario(
       "Dr. Carlos",
       "12345678901",
@@ -27,82 +32,54 @@ class Main {
       "cirurgiao"
     );
 
-    clinica.veterinarios.push(v1);
-    clinica.veterinarios.push(v2);
+    clinica.registrarVeterinario(v1);
+    clinica.registrarVeterinario(v2);
 
-    // ---- Cadastro de animais ---------------------------------------------
-    const dog = new Cachorro(
-      "Rex",
-      3,
-      12.5,
-      "grande",
-      "Labrador",
-      false,
-      "João Silva",
-      "51988880001",
-      "11122233344"
-    );
+    const donoRex = { nome: "João Silva", telefone: "51988880001", cpf: "11122233344" };
+    const dog = new Animal("Rex", 3, 12.5, "cachorro", "grande", donoRex, "Labrador", false);
 
-    const cat = new Gato(
-      "Mimi",
-      2,
-      4.0,
-      true,
-      "curta",
-      "Maria Souza",
-      "51988880002",
-      "55566677788"
-    );
+    const donoMimi = { nome: "Maria Souza", telefone: "51988880002", cpf: "55566677788" };
+    const cat = new Animal("Mimi", 2, 4.0, "gato", "pequeno", donoMimi, "SRD", true, true, "curta");
 
-    clinica.animais.push(dog);
-    clinica.animais.push(cat);
+    clinica.registrarAnimal(dog);
+    clinica.registrarAnimal(cat);
 
-    // ---- Agendamento -----------------------------------------------------
     const c1 = clinica.agendarConsulta("Rex", "Dr. Carlos", new Date());
     const c2 = clinica.agendarConsulta("Mimi", "Dra. Ana", new Date());
 
-    // ---- Pagamento -------------------------------------------------------
     c1.registrarPagamento("pix");
 
     try {
-      c2.registrarPagamento("Cartao");
+      c2.registrarPagamento("cartao");
     } catch (e) {
-      console.log("Erro no pagamento: " + (e as Error).message);
+      console.log("Erro esperado no pagamento: " + (e as Error).message);
     }
 
-    // ---- Desconto --------------------------------------------------------
-    const desconto = clinica.calcularDesconto(c1);
-    console.log("Desconto para Rex: R$" + desconto);
+    const desconto = descontoService.calcularDesconto(c1);
+    console.log(`Desconto calculado para Rex: R$${desconto}`);
 
-    // ---- Prontuário ------------------------------------------------------
     const p = new Prontuario(1, dog);
-    p.diagnostico = "Otite leve";
-    p.prescricao = "Antifúngico tópico";
+    p.definirDiagnostico("Otite leve", "Antifúngico tópico");
     p.adicionarObservacao("Animal agitado durante consulta");
-    p.enviarEmail();
+    
+    console.log(`Prontuário gerado para ${p.animal.nome}. Diagnóstico: ${p.diagnostico}`);
 
-    // ---- Estoque ---------------------------------------------------------
     const estoque = new Estoque();
-    const med = new Estoque.Medicamento(
-      "Amoxicilina",
-      "antibiotico",
-      25.0,
-      4,
-      "2025-12-01"
-    );
+    const med = new Medicamento("Amoxicilina", "antibiotico", 25.0, 4, "2025-12-01");
     estoque.adicionar(med);
 
-    estoque.alertarEstoqueBaixo();
+    if (med.quantidade < 5) {
+      console.log(`ALERTA: Estoque baixo para ${med.nome}. Quantidade atual: ${med.quantidade}`);
+    }
+    
+    console.log(`Itens no estoque protegidos com segurança: ${estoque.getItens().length}`);
 
-    estoque.getItens().splice(0);
-    console.log("Itens após clear externo: " + estoque.itens.length);
-
-    // ---- Relatórios ------------------------------------------------------
-    clinica.gerarRelatorioConsultas();
-    clinica.gerarRelatorioAnimais();
-
-    // ---- Cancelamento -------------------------------
-    clinica.cancelarConsulta(999, "ID inexistente");
+    // 9. Execuções de Cancelamentos com Falhas Controladas
+    try {
+      clinica.cancelarConsulta(999, "ID inexistente");
+    } catch (e) {
+      console.log("Fluxo de cancelamento seguro: " + (e as Error).message);
+    }
   }
 }
 

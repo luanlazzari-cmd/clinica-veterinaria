@@ -1,139 +1,62 @@
 import { Animal } from "../model/Animal";
 import { Consulta } from "../model/Consulta";
 import { Veterinario } from "../model/Veterinario";
+import { NotificationService } from "./NotificationService";
 
 export class ClinicaService {
-  animais: Animal[] = [];
-  consultas: Consulta[] = [];
-  veterinarios: Veterinario[] = [];
-  proximoIdConsulta: number = 1;
+  private _animais: Animal[] = [];
+  private _consultas: Consulta[] = [];
+  private _veterinarios: Veterinario[] = [];
+  private _proximoIdConsulta: number = 1;
 
-  // -----------------------------------------------------------------------
-  // AGENDAMENTO
-  // -----------------------------------------------------------------------
+  constructor(private notificationService: NotificationService) {}
 
-  agendarConsulta(nomeAnimal: string, nomeVeterinario: string, dataHora: Date): Consulta {
-    let animal: Animal | undefined;
-    let vet: Veterinario | undefined;
+  // Getters protegidos
+  public get animais(): ReadonlyArray<Animal> { return this._animais; }
+  public get consultas(): ReadonlyArray<Consulta> { return this._consultas; }
+  public get veterinarios(): ReadonlyArray<Veterinario> { return this._veterinarios; }
 
-    for (const a of this.animais) {
-      if (a.nome === nomeAnimal) {
-        animal = a;
-        break;
-      }
-    }
+  public registrarAnimal(animal: Animal): void { this._animais.push(animal); }
+  public registrarVeterinario(vet: Veterinario): void { this._veterinarios.push(vet); }
 
-    for (const v of this.veterinarios) {
-      if (v.nome === nomeVeterinario) {
-        vet = v;
-        break;
-      }
-    }
-
-    if (animal === undefined) {
-      throw new Error("Animal não encontrado: " + nomeAnimal);
-    }
-
-    if (vet === undefined) {
-      throw new Error("Veterinário não encontrado: " + nomeVeterinario);
-    }
-
-    if (!vet.disponivel) {
-      throw new Error("Veterinário indisponível");
-    }
-
-    const c = new Consulta(
-      this.proximoIdConsulta++,
-      animal,
-      nomeVeterinario,
-      dataHora,
-      150.0
-    );
-    this.consultas.push(c);
-
-    return c;
+  public buscarAnimal(nome: string): Animal | undefined {
+    return this._animais.find(a => a.nome.toLowerCase() === nome.toLowerCase());
   }
 
-  // -----------------------------------------------------------------------
-  // CANCELAMENTO
-  // -----------------------------------------------------------------------
-
-  cancelarConsulta(id: number, motivo: string): void {
-    for (const c of this.consultas) {
-      if (c.id === id) {
-        c.cancelar(motivo);
-
-        console.log(
-          "SMS enviado para " +
-            c.animal.nomeDono +
-            ": sua consulta foi cancelada. Motivo: " +
-            motivo
-        );
-        return;
-      }
-    }
+  public buscarVeterinario(nome: string): Veterinario | undefined {
+    return this._veterinarios.find(v => v.nome.toLowerCase() === nome.toLowerCase());
   }
 
-  // -----------------------------------------------------------------------
-  // RELATÓRIO
-  // -----------------------------------------------------------------------
+  public agendarConsulta(nomeAnimal: string, nomeVeterinario: string, dataHora: Date): Consulta {
+    const animal = this.buscarAnimal(nomeAnimal);
+    const vet = this.buscarVeterinario(nomeVeterinario);
 
-  gerarRelatorioConsultas(): void {
-    console.log("===== RELATÓRIO DE CONSULTAS =====");
-    let total = 0;
-    let receita = 0;
+    if (!animal) throw new Error("Animal não encontrado: " + nomeAnimal);
+    if (!vet) throw new Error("Veterinário não encontrado: " + nomeVeterinario);
+    if (!vet.disponivel) throw new Error("Veterinário indisponível no momento.");
 
-    for (const c of this.consultas) {
-      c.imprimirResumo();
-      if (c.pago) receita += c.valorConsulta;
-      total++;
-    }
+    const valor = vet.calcularValorConsulta("rotina"); 
 
-    console.log("Total: " + total + " | Receita: R$" + receita);
-  }
-
-  gerarRelatorioAnimais(): void {
-    console.log("===== ANIMAIS CADASTRADOS =====");
-    for (const a of this.animais) {
-      a.imprimirFicha();
-    }
-  }
-
-  // -----------------------------------------------------------------------
-  // DESCONTO
-  // -----------------------------------------------------------------------
-
-  calcularDesconto(c: Consulta): number {
-    if (
-      c.animal.especie === "cachorro" &&
-      c.valorConsulta > 200
-    ) {
-      return c.valorConsulta * 0.1;
-    }
-    if (c.animal.especie === "gato") {
-      return c.valorConsulta * 0.05;
-    }
-
-    return 0;
-  }
-
-  // -----------------------------------------------------------------------
-  // BUSCA
-  // -----------------------------------------------------------------------
-
-  buscarAnimal(nome: string): Animal | undefined {
-    for (const a of this.animais) {
-      if (a.nome === nome) return a;
-    }
-
-    return undefined;
-  }
-
-  buscarVeterinario(nome: string): Veterinario | undefined {
-    for (const v of this.veterinarios) {
-      if (v.nome === nome) return v;
-    }
+    const consulta = new Consulta(this._proximoIdConsulta++, animal, vet.nome, dataHora, valor);
+    this._consultas.push(consulta);
     
-    return undefined;
+    vet.alterarDisponibilidade(false); 
+
+    return consulta;
+  }
+
+  public cancelarConsulta(id: number, motivo: string): void {
+    const consulta = this._consultas.find(c => c.id === id);
+    if (!consulta) throw new Error("Consulta não encontrada.");
+
+    consulta.cancelar(motivo);
+    
+    const vet = this.buscarVeterinario(consulta.veterinario);
+    if (vet) vet.alterarDisponibilidade(true);
+
+    this.notificationService.enviarSMS(
+      consulta.animal.dono.telefone,
+      `Sua consulta foi cancelada. Motivo: ${motivo}`
+    );
   }
 }

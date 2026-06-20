@@ -1,63 +1,66 @@
-type Especie = "cachorro" | "gato" | "passaro" | "reptil";
-type Porte = "pequeno" | "medio" | "grande";
-
-export class Animal {
+// 1. Definição dos tipos conhecidos que o TypeScript precisa reconhecer
+export type Especie = "cachorro" | "gato" | "passaro" | "reptil";
+export type Porte = "pequeno" | "medio" | "grande";
+export interface Dono {
   nome: string;
-  idade: number;
-  peso: number;
-  especie: string;
-  porte: string;
-  nomeDono: string;
-  telefoneDono: string;
-  cpfDono: string;
+  telefone: string;
+  cpf: string;
+}
+export class Animal {
 
+  private _nome: string;
+  private _idade: number;
+  private _peso: number;
+  private _especie: Especie;
+  private _porte: Porte;
+  private _dono: Dono;
+  private _raca: string;
+  private _vacinado: boolean;
+  private _ehCastrado?: boolean;
+  private _pelagem?: string;
   constructor(
     nome: string,
     idade: number,
     peso: number,
-    especie: string,
-    porte: string,
-    nomeDono: string,
-    telefoneDono: string,
-    cpfDono: string
+    especie: Especie,
+    porte: Porte,
+    dono: Dono,
+    raca: string,
+    vacinado: boolean,
+    ehCastrado?: boolean,
+    pelagem?: string
   ) {
-    this.nome = nome;
-    this.idade = idade;
-    this.peso = peso;
-    this.especie = especie;
-    this.porte = porte;
-    this.nomeDono = nomeDono;
-    this.telefoneDono = telefoneDono;
-    this.cpfDono = cpfDono;
+    this._nome = nome;
+    this._idade = idade;
+    this._peso = peso;
+    this._especie = especie;
+    this._porte = porte;
+    this._dono = dono;
+    this._raca = raca;
+    this._vacinado = vacinado;
+    this._ehCastrado = ehCastrado;
+    this._pelagem = pelagem;
   }
-
-  getCategoriaVacina(): string {
-    if (this.especie === "cachorro") {
-      if (this.porte === "pequeno") return "V8-pequeno";
-      if (this.porte === "medio") return "V8-medio";
-      return "V10-grande";
-    } else if (this.especie === "gato") {
-      return "V4-felino";
+  public get nome(): string { return this._nome; }
+  public get especie(): Especie { return this._especie; }
+  public get porte(): Porte { return this._porte; }
+  public get peso(): number { return this._peso; }
+  public get dono(): Dono { return this._dono; }
+  public getCategoriaVacina(): string {
+    let categoria = "";
+    
+    if (this._especie === "cachorro") {
+      if (this._porte === "pequeno") categoria = "V8-pequeno";
+      else if (this._porte === "medio") categoria = "V8-medio";
+      else categoria = "V10-grande";
+    } else if (this._especie === "gato") {
+      categoria = "V4-felino";
     }
 
-    return "";
-  }
+    if (categoria && this._especie === "cachorro") {
+      categoria += this._vacinado ? "-reforco" : "-primaria";
+    }
 
-  imprimirFicha(): void {
-    console.log("========== FICHA DO ANIMAL ==========");
-    console.log("Nome   : " + this.nome);
-    console.log("Espécie: " + this.especie);
-    console.log("Porte  : " + this.porte);
-    console.log("Peso   : " + this.peso + " kg");
-    console.log("Idade  : " + this.idade + " anos");
-    console.log(
-      "Dono   : " +
-        this.nomeDono +
-        " | CPF: " +
-        this.cpfDono +
-        " | Tel: " +
-        this.telefoneDono
-    );
-    console.log("=====================================");
+    return categoria || "Geral";
   }
 }
