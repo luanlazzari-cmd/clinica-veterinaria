@@ -33,11 +33,11 @@ export class Consulta {
   public get status(): Status {
     return this._status;
   }
-  
+
   public get motivoCancelamento(): string | undefined {
     return this._motivoCancelamento;
   }
-  
+
   public get valorConsulta(): number {
     return this._valorConsulta;
   }
@@ -55,17 +55,17 @@ export class Consulta {
     animal: Animal,
     veterinario: string,
     dataHora: Date,
-    valorConsulta: number
+    valorConsulta: number,
   ) {
-      if (!animal) {
-        throw new Error("Animal não pode ser nulo");
-        }
-      if (valorConsulta < 0) {
-        throw new Error("Valor da consulta não pode ser negativo");
-      }
-      if (!veterinario || veterinario.trim().length === 0) {
-        throw new Error("Veterinário é obrigatório");
-        }
+    if (!animal) {
+      throw new Error("Animal não pode ser nulo");
+    }
+    if (valorConsulta < 0) {
+      throw new Error("Valor da consulta não pode ser negativo");
+    }
+    if (!veterinario || veterinario.trim().length === 0) {
+      throw new Error("Veterinário é obrigatório");
+    }
 
     this._id = id;
     this._animal = animal;
@@ -81,8 +81,8 @@ export class Consulta {
       throw new Error("Esta consulta já foi paga.");
     }
 
-      this._formaPagamento = forma;
-      this._pago = true;
+    this._formaPagamento = forma;
+    this._pago = true;
   }
 
   cancelar(motivo: string): void {
@@ -96,23 +96,10 @@ export class Consulta {
 
   //método para mudar o status
   public finalizar(): void {
-  this._status = "finalizada";
-}
+    this._status = "finalizada";
+  }
 
-  imprimirResumo(): void {
-    console.log(
-      "[Consulta #" +
-        this.id +
-        "] " +
-        this.animal.nome +
-        " | Vet: " +
-        this.veterinario +
-        " | Status: " +
-        this.status +
-        " | Valor: R$" +
-        this.valorConsulta +
-        " | Pago: " +
-        (this.pago ? "Sim" : "Não")
-    );
+  imprimirResumo(): string {
+    return `[Consulta #${this.id}] ${this.animal.nome} | Vet: ${this.veterinario} | Status: ${this.status} | Valor: R$${this.valorConsulta} | Pago: ${this.pago ? "Sim" : "Não"}`;
   }
 }

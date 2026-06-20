@@ -88,7 +88,7 @@ class Main {
     p.diagnostico = "Otite leve";
     p.prescricao = "Antifúngico tópico";
     p.adicionarObservacao("Animal agitado durante consulta");
-    p.enviarEmail();
+    console.log(p.enviarEmail());
 
     // ---- Estoque ---------------------------------------------------------
     const estoque = new Estoque();
@@ -101,7 +101,9 @@ class Main {
     );
     estoque.adicionar(med);
 
-    estoque.alertarEstoqueBaixo();
+    estoque.alertarEstoqueBaixo().forEach((alerta) => {
+      console.log(alerta)
+    });
 
     //Teste de encapsulamento: Tentando apagar o estoque por fora
     estoque.getItens().splice(0);

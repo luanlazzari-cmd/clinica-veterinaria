@@ -10,14 +10,14 @@ export class Estoque {
   darBaixa(nomeMedicamento: string, quantidade: number): boolean {
     for (const m of this._itens) {
       if (m.nome === nomeMedicamento) {
-          if (m.quantidade < quantidade) {
-            return false;
-          }
-          m.quantidade -= quantidade;
-          return true;
-        } 
+        if (m.quantidade < quantidade) {
+          return false;
+        }
+        m.quantidade -= quantidade;
+        return true;
       }
-      
+    }
+
     return false;
   }
 
@@ -26,28 +26,22 @@ export class Estoque {
     return [...this._itens];
   }
 
-  imprimirEstoque(): void {
-    console.log("===== ESTOQUE =====");
+  imprimirEstoque(): string {
+    let resultado = "===== ESTOQUE =====\n";
     for (const m of this._itens) {
-      console.log(
-        m.nome +
-          " | " +
-          m.tipo +
-          " | Qtd: " +
-          m.quantidade +
-          " | Validade: " +
-          m.validade +
-          " | R$" +
-          m.preco,
-      );
+      resultado += `${m.nome} | ${m.tipo} | Qtd: ${m.quantidade} | Validade: ${m.validade} | R$${m.preco}\n`;
     }
+
+    return resultado;
   }
 
-  alertarEstoqueBaixo(): void {
+  alertarEstoqueBaixo(): string[] {
+    const alertas: string[] = [];
     for (const m of this._itens) {
       if (m.quantidade < 5) {
-        console.log("ALERTA: estoque baixo para " + m.nome);
+        alertas.push("ALERTA: estoque baixo para " + m.nome);
       }
     }
+    return alertas;
   }
 }

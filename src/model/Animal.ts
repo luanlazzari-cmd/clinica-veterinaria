@@ -125,10 +125,7 @@ export class Animal {
             ? "V8-medio"
             : "V10-grande";
 
-      return this._vacinado 
-        ? `${categoria}-reforco` 
-        : `${categoria}-primaria`;
-        
+      return this._vacinado ? `${categoria}-reforco` : `${categoria}-primaria`;
     } else if (this._especie === "gato") {
       return "V4-felino";
     }
@@ -136,32 +133,27 @@ export class Animal {
     return "";
   }
 
-  imprimirFicha(): void {
-    console.log("========== FICHA DO ANIMAL ==========");
-    console.log("Nome   : " + this._nome);
-    console.log("Espécie: " + this._especie);
-    console.log("Porte  : " + this._porte);
-    console.log("Peso   : " + this._peso + " kg");
-    console.log("Idade  : " + this._idade + " anos");
-    console.log(
-      "Dono   : " +
-        this._nomeDono +
-        " | CPF: " +
-        this._cpfDono +
-        " | Tel: " +
-        this._telefoneDono,
-    );
+  imprimirFicha(): string {
+    let ficha = `========== FICHA DO ANIMAL ==========
+    Nome   : ${this._nome}
+    Espécie: ${this._especie}
+    Porte  : ${this._porte}
+    Peso   : ${this._peso} kg
+    Idade  : ${this._idade} anos
+    Dono   : ${this._nomeDono} | CPF: ${this._cpfDono} | Tel: ${this._telefoneDono}`;
 
     if (this._especie === "cachorro") {
-      console.log(`Raça: ${this._raca}`);
-      console.log(`Vacinação: ${this._vacinado ? "Em dia" : "Pendente"}`);
+      ficha += `\n Raça: ${this._raca}
+    Vacinação: ${this._vacinado ? "Em dia" : "Pendente"} \n`;
     }
 
     if (this._especie === "gato") {
-      console.log(`Pelagem: ${this._pelagem}`);
-      console.log(`Castrado: ${this._ehCastrado ? "Sim" : "Não"}`);
+      ficha += `\n Pelagem: ${this._pelagem}
+     Castrado: ${this._ehCastrado ? "Sim" : "Não"} \n`;
     }
 
-    console.log("=====================================");
+    ficha += "=====================================";
+
+    return ficha;
   }
 }

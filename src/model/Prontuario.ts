@@ -1,16 +1,16 @@
 import { Animal } from "./Animal";
 
 interface Registravel {
-  registrar(): void;
-  atualizar(): void;
+  registrar(): string;
+  atualizar(): string;
 }
 
 interface Imprimivel {
-  imprimir(): void;
+  imprimir(): string;
 }
 
 interface EnviavelEmail {
-  enviarEmail(): void;
+  enviarEmail(): string;
 }
 
 export class Prontuario implements Registravel, Imprimivel, EnviavelEmail {
@@ -70,29 +70,20 @@ export class Prontuario implements Registravel, Imprimivel, EnviavelEmail {
     this._peso = animal.peso;
   }
 
-  registrar(): void {
-    console.log("Prontuário #" + this.id + " registrado.");
+  registrar(): string {
+    return "Prontuário #" + this.id + " registrado.";
   }
 
-  atualizar(): void {
-    console.log("Prontuário atualizado.");
+  atualizar(): string {
+    return "Prontuário atualizado.";
   }
 
-  imprimir(): void {
-    console.log(
-      "Prontuário #" +
-        this.id +
-        " | Animal: " +
-        this.animal.nome +
-        " | Diagnóstico: " +
-        this.diagnostico
-    );
+  imprimir(): string {
+    return `Prontuário #${this.id} | Animal: ${this.animal.nome} | Diagnóstico: ${this.diagnostico}`;
   }
 
-  enviarEmail(): void {
-    console.log(
-      "Enviando prontuário por email para " + this.animal.nomeDono
-    );
+  enviarEmail(): string {
+    return "Enviando prontuário por email para " + this.animal.nomeDono;
   }
 
   adicionarObservacao(obs: string): void {
