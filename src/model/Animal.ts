@@ -1,63 +1,56 @@
-type Especie = "cachorro" | "gato" | "passaro" | "reptil";
-type Porte = "pequeno" | "medio" | "grande";
-
-export class Animal {
+export type Especie = "cachorro" | "gato" | "passaro" | "reptil";
+export type Porte = "pequeno" | "medio" | "grande";
+export interface Dono {
   nome: string;
-  idade: number;
-  peso: number;
-  especie: string;
-  porte: string;
-  nomeDono: string;
-  telefoneDono: string;
-  cpfDono: string;
-
+  telefone: string;
+  cpf: string;
+}
+export class Animal {
+  private _nome: string;
+  private _idade: number;
+  private _peso: number;
+  private _especie: Especie;
+  private _porte: Porte;
+  private _dono: Dono;
   constructor(
     nome: string,
     idade: number,
     peso: number,
-    especie: string,
-    porte: string,
-    nomeDono: string,
-    telefoneDono: string,
-    cpfDono: string
+    especie: Especie,
+    porte: Porte,
+    dono: Dono
   ) {
-    this.nome = nome;
-    this.idade = idade;
-    this.peso = peso;
-    this.especie = especie;
-    this.porte = porte;
-    this.nomeDono = nomeDono;
-    this.telefoneDono = telefoneDono;
-    this.cpfDono = cpfDono;
+    if (idade < 0) throw new Error("Idade não pode ser negativa.");
+    if (peso <= 0) throw new Error("Peso deve ser maior que zero.");
+    this._nome = nome;
+    this._idade = idade;
+    this._peso = peso;
+    this._especie = especie;
+    this._porte = porte;
+    this._dono = dono;
   }
-
-  getCategoriaVacina(): string {
-    if (this.especie === "cachorro") {
-      if (this.porte === "pequeno") return "V8-pequeno";
-      if (this.porte === "medio") return "V8-medio";
+  public get nome(): string { return this._nome; }
+  public get especie(): Especie { return this._especie; }
+  public get porte(): Porte { return this._porte; }
+  public get peso(): number { return this._peso; }
+  public get idade(): number { return this._idade; }
+  public get dono(): Dono { return this._dono; }
+  public alterarPeso(novoPeso: number): void {
+    if (novoPeso <= 0) throw new Error("Peso inválido.");
+    this._peso = novoPeso;
+  }
+  public fazerAniversario(): void {
+    this._idade++;
+  }
+  public getCategoriaVacina(): string {
+    if (this._especie === "cachorro") {
+      if (this._porte === "pequeno") return "V8-pequeno";
+      if (this._porte === "medio") return "V8-medio";
       return "V10-grande";
-    } else if (this.especie === "gato") {
+    } 
+    if (this._especie === "gato") {
       return "V4-felino";
     }
-
-    return "";
-  }
-
-  imprimirFicha(): void {
-    console.log("========== FICHA DO ANIMAL ==========");
-    console.log("Nome   : " + this.nome);
-    console.log("Espécie: " + this.especie);
-    console.log("Porte  : " + this.porte);
-    console.log("Peso   : " + this.peso + " kg");
-    console.log("Idade  : " + this.idade + " anos");
-    console.log(
-      "Dono   : " +
-        this.nomeDono +
-        " | CPF: " +
-        this.cpfDono +
-        " | Tel: " +
-        this.telefoneDono
-    );
-    console.log("=====================================");
+    return "Geral";
   }
 }
