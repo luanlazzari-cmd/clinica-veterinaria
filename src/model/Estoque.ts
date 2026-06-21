@@ -46,7 +46,7 @@ export class Estoque {
   }
 
   getItens(): InstanceType<typeof Estoque.Medicamento>[] {
-    return this.itens;
+    return [...this.itens];
   }
 
   imprimirEstoque(): void {
