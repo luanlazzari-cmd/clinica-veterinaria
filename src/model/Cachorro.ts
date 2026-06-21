@@ -1,23 +1,32 @@
 import { Animal } from "./Animal";
+import { Especie, Porte } from "../enums/ClinicaEnums";
 
 export class Cachorro extends Animal {
-  raca: string;
-  vacinado: boolean;
+  private readonly _raca: string;
+  private readonly _vacinado: boolean;
 
   constructor(
     nome: string,
     idade: number,
     peso: number,
-    porte: string,
+    porte: Porte,
     raca: string,
     vacinado: boolean,
     nomeDono: string,
     telefoneDono: string,
     cpfDono: string
   ) {
-    super(nome, idade, peso, "cachorro", porte, nomeDono, telefoneDono, cpfDono);
-    this.raca = raca;
-    this.vacinado = vacinado;
+    super(nome, idade, peso, Especie.CACHORRO, porte, nomeDono, telefoneDono, cpfDono);
+    this._raca = raca;
+    this._vacinado = vacinado;
+  }
+
+  get raca(): string {
+    return this._raca;
+  }
+
+  get vacinado(): boolean {
+    return this._vacinado;
   }
 
   override getCategoriaVacina(): string {
