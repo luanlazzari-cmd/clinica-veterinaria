@@ -1,32 +1,42 @@
-import { Animal } from "./Animal";
+import { Animal, Especie, Porte } from "./Animal";
 
 export class Cachorro extends Animal {
-  raca: string;
-  vacinado: boolean;
-
   constructor(
     nome: string,
     idade: number,
     peso: number,
-    porte: string,
+    porte: Porte,
     raca: string,
     vacinado: boolean,
     nomeDono: string,
     telefoneDono: string,
     cpfDono: string
   ) {
-    super(nome, idade, peso, "cachorro", porte, nomeDono, telefoneDono, cpfDono);
-    this.raca = raca;
-    this.vacinado = vacinado;
+    super(nome, idade, peso, Especie.Cachorro, porte, nomeDono, telefoneDono, cpfDono);
+    this._raca = raca;
+    this._vacinado = vacinado;
+  }
+
+  private readonly _raca: string;
+  private readonly _vacinado: boolean;
+
+  get raca(): string {
+    return this._raca;
+  }
+
+  get vacinado(): boolean {
+    return this._vacinado;
   }
 
   override getCategoriaVacina(): string {
-    return super.getCategoriaVacina() + (this.vacinado ? "-reforco" : "-primaria");
-  }
+    let categoria = "V10-grande";
 
-  override imprimirFicha(): void {
-    super.imprimirFicha();
-    console.log("Raça   : " + this.raca);
-    console.log("Vacina : " + (this.vacinado ? "Em dia" : "Pendente"));
+    if (this.porte === Porte.Pequeno) {
+      categoria = "V8-pequeno";
+    } else if (this.porte === Porte.Medio) {
+      categoria = "V8-medio";
+    }
+
+    return categoria + (this._vacinado ? "-reforco" : "-primaria");
   }
 }
