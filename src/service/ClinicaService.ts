@@ -3,10 +3,22 @@ import { Consulta } from "../model/Consulta";
 import { Veterinario } from "../model/Veterinario";
 
 export class ClinicaService {
-  animais: Animal[] = [];
-  consultas: Consulta[] = [];
-  veterinarios: Veterinario[] = [];
-  proximoIdConsulta: number = 1;
+  private animais: Animal[] = [];
+  private consultas: Consulta[] = [];
+  private veterinarios: Veterinario[] = [];
+  private proximoIdConsulta: number = 1;
+
+  // -----------------------------------------------------------------------
+  // CADASTRO
+  // -----------------------------------------------------------------------
+
+  cadastrarAnimal(animal: Animal): void {
+    this.animais.push(animal);
+  }
+
+  cadastrarVeterinario(veterinario: Veterinario): void {
+    this.veterinarios.push(veterinario);
+  }
 
   // -----------------------------------------------------------------------
   // AGENDAMENTO
