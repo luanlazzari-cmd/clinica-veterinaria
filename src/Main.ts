@@ -4,6 +4,7 @@ import { Cachorro } from "./model/Cachorro";
 import { Gato } from "./model/Gato";
 import { Prontuario } from "./model/Prontuario";
 import { Estoque } from "./model/Estoque";
+import { EspecialidadeVet, PorteAnimal } from "./types/enums";
 
 class Main {
   static main(): void {
@@ -16,7 +17,7 @@ class Main {
       "51999990001",
       "carlos@clinica.com",
       "CRMV-1234",
-      "clinico"
+      EspecialidadeVet.CLINICO
     );
     const v2 = new Veterinario(
       "Dra. Ana",
@@ -24,7 +25,7 @@ class Main {
       "51999990002",
       "ana@clinica.com",
       "CRMV-5678",
-      "cirurgiao"
+      EspecialidadeVet.CIRURGIAO
     );
 
     clinica.veterinarios.push(v1);
@@ -32,16 +33,16 @@ class Main {
 
     // ---- Cadastro de animais ---------------------------------------------
     const dog = new Cachorro(
-      "Rex",
-      3,
-      12.5,
-      "grande",
-      "Labrador",
-      false,
-      "João Silva",
-      "51988880001",
-      "11122233344"
-    );
+  "Rex",
+  3,
+  12.5,
+  PorteAnimal.GRANDE,
+  "Labrador",
+  false,
+  "João Silva",
+  "51988880001",
+  "11122233344"
+);
 
     const cat = new Gato(
       "Mimi",

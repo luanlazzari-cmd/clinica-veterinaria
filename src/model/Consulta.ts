@@ -1,11 +1,12 @@
 import { Animal } from "./Animal";
+import { StatusConsulta } from "../types/enums";
 
 export class Consulta {
   id: number;
   animal: Animal;
   veterinario: string;
   dataHora: Date;
-  status: string;
+  status: StatusConsulta = StatusConsulta.AGENDADA;
   motivoCancelamento?: string;
   valorConsulta: number;
   formaPagamento?: string;
@@ -18,30 +19,22 @@ export class Consulta {
     dataHora: Date,
     valorConsulta: number
   ) {
-    try {
-      if (animal === null) throw new Error("animal nulo");
-      if (valorConsulta < 0) throw new Error("valor negativo");
-      if (veterinario === null || veterinario.length === 0)
-        throw new Error("sem veterinário");
-    } catch (e) {
-      console.log("Aviso: " + (e as Error).message);
-    }
+    if (animal === null) throw new Error("Animal não pode ser nulo");
+    if (valorConsulta < 0) throw new Error("Valor da consulta não pode ser negativo");
+    if (veterinario === null || veterinario.length === 0)
+      throw new Error("Veterinário não pode ser vazio");
 
     this.id = id;
     this.animal = animal;
     this.veterinario = veterinario;
     this.dataHora = dataHora;
     this.valorConsulta = valorConsulta;
-    this.status = "agendada";
+    this.status = StatusConsulta.AGENDADA;
     this.pago = false;
   }
 
   registrarPagamento(forma: string): void {
-    if (
-      forma === "pix" ||
-      forma === "cartao" ||
-      forma === "dinheiro"
-    ) {
+    if (forma === "pix" || forma === "cartao" || forma === "dinheiro") {
       this.formaPagamento = forma;
       this.pago = true;
     } else {
@@ -50,7 +43,7 @@ export class Consulta {
   }
 
   cancelar(motivo: string): void {
-    this.status = "cancelada";
+    this.status = StatusConsulta.CANCELADA;
     this.motivoCancelamento = motivo;
   }
 
