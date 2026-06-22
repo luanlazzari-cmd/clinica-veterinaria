@@ -1,3 +1,4 @@
+import { Especie, Porte } from "../enums";
 import { Animal } from "./Animal";
 
 export class Cachorro extends Animal {
@@ -8,14 +9,15 @@ export class Cachorro extends Animal {
     nome: string,
     idade: number,
     peso: number,
-    porte: string,
+    especie: Especie,
+    porte: Porte,
     raca: string,
     vacinado: boolean,
     nomeDono: string,
     telefoneDono: string,
     cpfDono: string
   ) {
-    super(nome, idade, peso, "cachorro", porte, nomeDono, telefoneDono, cpfDono);
+    super(nome, idade, peso, especie, porte, nomeDono, telefoneDono, cpfDono);
     this.raca = raca;
     this.vacinado = vacinado;
   }
