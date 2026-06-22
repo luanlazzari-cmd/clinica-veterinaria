@@ -1,17 +1,17 @@
 export class Estoque {
   static Medicamento = class {
-    nome: string;
-    tipo: string;
-    preco: number;
+    readonly nome: string;
+    readonly tipo: string;
+    readonly preco: number;
     quantidade: number;
-    validade: string;
+    readonly validade: string;
 
     constructor(
       nome: string,
       tipo: string,
       preco: number,
       quantidade: number,
-      validade: string
+      validade: string,
     ) {
       this.nome = nome;
       this.tipo = tipo;
@@ -21,32 +21,29 @@ export class Estoque {
     }
   };
 
-  itens: InstanceType<typeof Estoque.Medicamento>[] = [];
+  private itens: InstanceType<typeof Estoque.Medicamento>[] = [];
 
   adicionar(m: InstanceType<typeof Estoque.Medicamento>): void {
     this.itens.push(m);
   }
 
   darBaixa(nomeMedicamento: string, qtd: number): boolean {
-    for (const m of this.itens) {
-      if (m.nome === nomeMedicamento) {
-        try {
-          if (m.quantidade < qtd) {
-            throw new Error("Estoque insuficiente");
-          }
-          m.quantidade -= qtd;
-          return true;
-        } catch (e) {
-          return false;
-        }
+  for (const m of this.itens) {
+    if (m.nome === nomeMedicamento) {
+      if (m.quantidade < qtd) {
+        return false;
       }
-    }
 
-    return false;
+      m.quantidade -= qtd;
+      return true;
+    }
   }
 
-  getItens(): InstanceType<typeof Estoque.Medicamento>[] {
-    return this.itens;
+  return false;
+}
+
+  getItens(): readonly InstanceType<typeof Estoque.Medicamento>[] {
+    return [...this.itens];
   }
 
   imprimirEstoque(): void {
@@ -61,7 +58,7 @@ export class Estoque {
           " | Validade: " +
           m.validade +
           " | R$" +
-          m.preco
+          m.preco,
       );
     }
   }
