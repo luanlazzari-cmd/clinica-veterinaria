@@ -1,17 +1,12 @@
-export class Pessoa {
-  nome: string;
-  cpf: string;
-  telefone: string;
-  email: string;
-
-  constructor(nome: string, cpf: string, telefone: string, email: string) {
-    this.nome = nome;
-    this.cpf = cpf;
-    this.telefone = telefone;
-    this.email = email;
-  }
-
-  static validarCPF(cpf: string): boolean {
-    return cpf !== null && cpf.length === 11;
-  }
+export declare class Pessoa {
+  private _nome;
+  private _cpf;
+  private _telefone;
+  private _email;
+  constructor(_nome: string, _cpf: string, _telefone: string, _email: string);
+  get nome(): string;
+  get cpf(): string;
+  get telefone(): string;
+  get email(): string;
+  static validarCPF(cpf: string): boolean;
 }
