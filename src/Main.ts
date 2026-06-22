@@ -4,6 +4,7 @@ import { Cachorro } from "./model/Cachorro";
 import { Gato } from "./model/Gato";
 import { Prontuario } from "./model/Prontuario";
 import { Estoque } from "./model/Estoque";
+import { EspecialidadeVet, PorteAnimal } from "./types/enums";
 
 class Main {
   static main(): void {
@@ -16,7 +17,7 @@ class Main {
       "51999990001",
       "carlos@clinica.com",
       "CRMV-1234",
-      "clinico"
+      EspecialidadeVet.CLINICO
     );
     const v2 = new Veterinario(
       "Dra. Ana",
@@ -24,7 +25,7 @@ class Main {
       "51999990002",
       "ana@clinica.com",
       "CRMV-5678",
-      "cirurgiao"
+      EspecialidadeVet.CIRURGIAO
     );
 
     clinica.veterinarios.push(v1);
@@ -35,7 +36,7 @@ class Main {
       "Rex",
       3,
       12.5,
-      "grande",
+      PorteAnimal.GRANDE,
       "Labrador",
       false,
       "João Silva",
@@ -94,8 +95,8 @@ class Main {
 
     estoque.alertarEstoqueBaixo();
 
-    estoque.getItens().splice(0);
-    console.log("Itens após clear externo: " + estoque.itens.length);
+    estoque.remover("Amoxicilina");
+    console.log("Itens após remoção: " + estoque.getItens().length);
 
     // ---- Relatórios ------------------------------------------------------
     clinica.gerarRelatorioConsultas();
