@@ -1,9 +1,9 @@
 import { ClinicaService } from "./service/ClinicaService";
 import { Veterinario } from "./model/Veterinario";
-import { Cachorro } from "./model/Cachorro";
-import { Gato } from "./model/Gato";
 import { Prontuario } from "./model/Prontuario";
 import { Estoque } from "./model/Estoque";
+import { Animal } from "./model/Animal";
+import { Pessoa } from "./model/Pessoa";
 
 class Main {
   static main(): void {
@@ -16,7 +16,7 @@ class Main {
       "51999990001",
       "carlos@clinica.com",
       "CRMV-1234",
-      "clinico"
+      "clinico",
     );
     const v2 = new Veterinario(
       "Dra. Ana",
@@ -24,60 +24,73 @@ class Main {
       "51999990002",
       "ana@clinica.com",
       "CRMV-5678",
-      "cirurgiao"
+      "cirurgiao",
     );
 
-    clinica.veterinarios.push(v1);
-    clinica.veterinarios.push(v2);
+    const c1 = new Pessoa(
+      "João Silva",
+      "11122233344",
+      "51988880001",
+      "joao@dominio.com"
+    );
+
+    const c2 = new Pessoa(
+      "Maria Souza",
+      "55566677788",
+      "51988880002",
+      "maria@dominio.com"
+    );
+
+    clinica.getVeterinarios().push(v1);
+    clinica.getVeterinarios().push(v2);
 
     // ---- Cadastro de animais ---------------------------------------------
-    const dog = new Cachorro(
+    const dog = new Animal(
       "Rex",
-      3,
-      12.5,
+      5,
+      20.0,
+      "cachorro",
       "grande",
+      c1,
       "Labrador",
-      false,
-      "João Silva",
-      "51988880001",
-      "11122233344"
-    );
-
-    const cat = new Gato(
-      "Mimi",
-      2,
-      4.0,
-      true,
       "curta",
-      "Maria Souza",
-      "51988880002",
-      "55566677788"
     );
 
-    clinica.animais.push(dog);
-    clinica.animais.push(cat);
+    const cat = new Animal(
+      "Mimi",
+      3,
+      4.5,
+      "gato",
+      "pequeno",
+      c2,
+      "Siamês",
+      "longa",
+    );
+
+    clinica.getAnimais().push(dog);
+    clinica.getAnimais().push(cat);
 
     // ---- Agendamento -----------------------------------------------------
-    const c1 = clinica.agendarConsulta("Rex", "Dr. Carlos", new Date());
-    const c2 = clinica.agendarConsulta("Mimi", "Dra. Ana", new Date());
+    const co1 = clinica.agendarConsulta("Rex", "Dr. Carlos", new Date());
+    const co2 = clinica.agendarConsulta("Mimi", "Dra. Ana", new Date());
 
     // ---- Pagamento -------------------------------------------------------
-    c1.registrarPagamento("pix");
+    co1.registrarPagamento("pix");
 
     try {
-      c2.registrarPagamento("Cartao");
+      co2.registrarPagamento("Cartao");
     } catch (e) {
       console.log("Erro no pagamento: " + (e as Error).message);
     }
 
     // ---- Desconto --------------------------------------------------------
-    const desconto = clinica.calcularDesconto(c1);
+    const desconto = clinica.calcularDesconto(co1);
     console.log("Desconto para Rex: R$" + desconto);
 
     // ---- Prontuário ------------------------------------------------------
     const p = new Prontuario(1, dog);
-    p.diagnostico = "Otite leve";
-    p.prescricao = "Antifúngico tópico";
+    p.setDiagnostico("Otite leve");
+    p.setPrescricao("Antifúngico tópico");
     p.adicionarObservacao("Animal agitado durante consulta");
     p.enviarEmail();
 
@@ -88,7 +101,7 @@ class Main {
       "antibiotico",
       25.0,
       4,
-      "2025-12-01"
+      "2025-12-01",
     );
     estoque.adicionar(med);
 
