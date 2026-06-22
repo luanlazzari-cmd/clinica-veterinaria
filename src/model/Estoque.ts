@@ -21,32 +21,36 @@ export class Estoque {
     }
   };
 
-  itens: InstanceType<typeof Estoque.Medicamento>[] = [];
+  private itens: InstanceType<typeof Estoque.Medicamento>[] = [];
 
   adicionar(m: InstanceType<typeof Estoque.Medicamento>): void {
     this.itens.push(m);
   }
 
+  remover(nome: string): boolean {
+    const index = this.itens.findIndex(m => m.nome === nome);
+    if (index !== -1) {
+      this.itens.splice(index, 1);
+      return true;
+    }
+    return false;
+  }
+
   darBaixa(nomeMedicamento: string, qtd: number): boolean {
     for (const m of this.itens) {
       if (m.nome === nomeMedicamento) {
-        try {
-          if (m.quantidade < qtd) {
-            throw new Error("Estoque insuficiente");
-          }
-          m.quantidade -= qtd;
-          return true;
-        } catch (e) {
+        if (m.quantidade < qtd) {
           return false;
         }
+        m.quantidade -= qtd;
+        return true;
       }
     }
-
     return false;
   }
 
   getItens(): InstanceType<typeof Estoque.Medicamento>[] {
-    return this.itens;
+    return [...this.itens];
   }
 
   imprimirEstoque(): void {

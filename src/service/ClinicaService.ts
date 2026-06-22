@@ -1,34 +1,34 @@
 import { Animal } from "../model/Animal";
 import { Consulta } from "../model/Consulta";
 import { Veterinario } from "../model/Veterinario";
+import { EspecieAnimal } from "../types/enums";
+import { Formatador } from "../utils/Formatador";
 
 export class ClinicaService {
-  animais: Animal[] = [];
-  consultas: Consulta[] = [];
-  veterinarios: Veterinario[] = [];
-  proximoIdConsulta: number = 1;
+  private animais: Animal[] = [];
+  private consultas: Consulta[] = [];
+  private veterinarios: Veterinario[] = [];
+  private proximoIdConsulta: number = 1;
+
+  // -----------------------------------------------------------------------
+  // CADASTRO
+  // -----------------------------------------------------------------------
+
+  cadastrarAnimal(animal: Animal): void {
+    this.animais.push(animal);
+  }
+
+  cadastrarVeterinario(vet: Veterinario): void {
+    this.veterinarios.push(vet);
+  }
 
   // -----------------------------------------------------------------------
   // AGENDAMENTO
   // -----------------------------------------------------------------------
 
   agendarConsulta(nomeAnimal: string, nomeVeterinario: string, dataHora: Date): Consulta {
-    let animal: Animal | undefined;
-    let vet: Veterinario | undefined;
-
-    for (const a of this.animais) {
-      if (a.nome === nomeAnimal) {
-        animal = a;
-        break;
-      }
-    }
-
-    for (const v of this.veterinarios) {
-      if (v.nome === nomeVeterinario) {
-        vet = v;
-        break;
-      }
-    }
+    const animal = this.buscarAnimal(nomeAnimal);
+    const vet = this.buscarVeterinario(nomeVeterinario);
 
     if (animal === undefined) {
       throw new Error("Animal não encontrado: " + nomeAnimal);
@@ -62,7 +62,6 @@ export class ClinicaService {
     for (const c of this.consultas) {
       if (c.id === id) {
         c.cancelar(motivo);
-
         console.log(
           "SMS enviado para " +
             c.animal.nomeDono +
@@ -84,7 +83,7 @@ export class ClinicaService {
     let receita = 0;
 
     for (const c of this.consultas) {
-      c.imprimirResumo();
+      Formatador.imprimirResumoConsulta(c);
       if (c.pago) receita += c.valorConsulta;
       total++;
     }
@@ -95,7 +94,7 @@ export class ClinicaService {
   gerarRelatorioAnimais(): void {
     console.log("===== ANIMAIS CADASTRADOS =====");
     for (const a of this.animais) {
-      a.imprimirFicha();
+      Formatador.imprimirFichaAnimal(a);
     }
   }
 
@@ -104,13 +103,10 @@ export class ClinicaService {
   // -----------------------------------------------------------------------
 
   calcularDesconto(c: Consulta): number {
-    if (
-      c.animal.especie === "cachorro" &&
-      c.valorConsulta > 200
-    ) {
+    if (c.animal.especie === EspecieAnimal.CACHORRO && c.valorConsulta > 200) {
       return c.valorConsulta * 0.1;
     }
-    if (c.animal.especie === "gato") {
+    if (c.animal.especie === EspecieAnimal.GATO) {
       return c.valorConsulta * 0.05;
     }
 
@@ -125,7 +121,6 @@ export class ClinicaService {
     for (const a of this.animais) {
       if (a.nome === nome) return a;
     }
-
     return undefined;
   }
 
@@ -133,7 +128,10 @@ export class ClinicaService {
     for (const v of this.veterinarios) {
       if (v.nome === nome) return v;
     }
-    
     return undefined;
   }
+
+  getAnimais(): readonly Animal[] { return this.animais; }
+  getConsultas(): readonly Consulta[] { return this.consultas; }
+  getVeterinarios(): readonly Veterinario[] { return this.veterinarios; }
 }
