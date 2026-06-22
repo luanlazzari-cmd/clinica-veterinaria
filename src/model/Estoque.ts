@@ -15,7 +15,7 @@ export class Estoque {
     ) {
       this.nome = nome;
       this.tipo = tipo;
-      this.preco = preco;
+      this.preco = preco;;
       this.quantidade = quantidade;
       this.validade = validade;
     }
