@@ -1,12 +1,11 @@
-type Especie = "cachorro" | "gato" | "passaro" | "reptil";
-type Porte = "pequeno" | "medio" | "grande";
+import { EspecieAnimal, PorteAnimal } from "../types/enums";
 
 export class Animal {
   nome: string;
   idade: number;
   peso: number;
-  especie: string;
-  porte: string;
+  especie: EspecieAnimal;
+  porte: PorteAnimal;
   nomeDono: string;
   telefoneDono: string;
   cpfDono: string;
@@ -15,8 +14,8 @@ export class Animal {
     nome: string,
     idade: number,
     peso: number,
-    especie: string,
-    porte: string,
+    especie: EspecieAnimal,
+    porte: PorteAnimal,
     nomeDono: string,
     telefoneDono: string,
     cpfDono: string
@@ -32,11 +31,11 @@ export class Animal {
   }
 
   getCategoriaVacina(): string {
-    if (this.especie === "cachorro") {
-      if (this.porte === "pequeno") return "V8-pequeno";
-      if (this.porte === "medio") return "V8-medio";
+    if (this.especie === EspecieAnimal.CACHORRO) {
+      if (this.porte === PorteAnimal.PEQUENO) return "V8-pequeno";
+      if (this.porte === PorteAnimal.MEDIO) return "V8-medio";
       return "V10-grande";
-    } else if (this.especie === "gato") {
+    } else if (this.especie === EspecieAnimal.GATO) {
       return "V4-felino";
     }
 

@@ -1,9 +1,10 @@
 import { Pessoa } from "./Pessoa";
 import { Consulta } from "./Consulta";
+import { EspecialidadeVet, StatusConsulta } from "../types/enums";
 
 export class Veterinario extends Pessoa {
   crmv: string;
-  especialidade: string;
+  especialidade: EspecialidadeVet;
   historicoConsultas: Consulta[] = [];
   disponivel: boolean = true;
 
@@ -13,7 +14,7 @@ export class Veterinario extends Pessoa {
     telefone: string,
     email: string,
     crmv: string,
-    especialidade: string
+    especialidade: EspecialidadeVet
   ) {
     super(nome, cpf, telefone, email);
     this.crmv = crmv;
@@ -21,10 +22,10 @@ export class Veterinario extends Pessoa {
   }
 
   calcularValorConsulta(tipoConsulta: string): number {
-    if (this.especialidade === "clinico") {
+    if (this.especialidade === EspecialidadeVet.CLINICO) {
       if (tipoConsulta === "rotina") return 150.0;
       if (tipoConsulta === "emergencia") return 300.0;
-    } else if (this.especialidade === "cirurgiao") {
+    } else if (this.especialidade === EspecialidadeVet.CIRURGIAO) {
       if (tipoConsulta === "rotina") return 250.0;
       if (tipoConsulta === "emergencia") return 500.0;
     }
@@ -33,7 +34,7 @@ export class Veterinario extends Pessoa {
   }
 
   finalizarConsulta(c: Consulta): void {
-    c.status = "finalizada";
+    c.status = StatusConsulta.FINALIZADA;
     this.historicoConsultas.push(c);
     this.disponivel = true;
   }
