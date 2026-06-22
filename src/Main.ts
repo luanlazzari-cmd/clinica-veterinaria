@@ -1,9 +1,11 @@
 import { ClinicaService } from "./service/ClinicaService";
-import { Veterinario } from "./model/Veterinario";
+import { EspecialidadeVeterinario, Veterinario } from "./model/Veterinario";
 import { Cachorro } from "./model/Cachorro";
 import { Gato } from "./model/Gato";
 import { Prontuario } from "./model/Prontuario";
 import { Estoque } from "./model/Estoque";
+import { Porte } from "./model/Animal";
+import { FormaPagamento } from "./model/Consulta";
 
 class Main {
   static main(): void {
@@ -16,7 +18,7 @@ class Main {
       "51999990001",
       "carlos@clinica.com",
       "CRMV-1234",
-      "clinico"
+      EspecialidadeVeterinario.Clinico
     );
     const v2 = new Veterinario(
       "Dra. Ana",
@@ -24,18 +26,18 @@ class Main {
       "51999990002",
       "ana@clinica.com",
       "CRMV-5678",
-      "cirurgiao"
+      EspecialidadeVeterinario.Cirurgiao
     );
 
-    clinica.veterinarios.push(v1);
-    clinica.veterinarios.push(v2);
+    clinica.cadastrarVeterinario(v1);
+    clinica.cadastrarVeterinario(v2);
 
     // ---- Cadastro de animais ---------------------------------------------
     const dog = new Cachorro(
       "Rex",
       3,
       12.5,
-      "grande",
+      Porte.Grande,
       "Labrador",
       false,
       "João Silva",
@@ -54,21 +56,16 @@ class Main {
       "55566677788"
     );
 
-    clinica.animais.push(dog);
-    clinica.animais.push(cat);
+    clinica.cadastrarAnimal(dog);
+    clinica.cadastrarAnimal(cat);
 
     // ---- Agendamento -----------------------------------------------------
     const c1 = clinica.agendarConsulta("Rex", "Dr. Carlos", new Date());
     const c2 = clinica.agendarConsulta("Mimi", "Dra. Ana", new Date());
 
     // ---- Pagamento -------------------------------------------------------
-    c1.registrarPagamento("pix");
-
-    try {
-      c2.registrarPagamento("Cartao");
-    } catch (e) {
-      console.log("Erro no pagamento: " + (e as Error).message);
-    }
+    c1.registrarPagamento(FormaPagamento.Pix);
+    c2.registrarPagamento(FormaPagamento.Cartao);
 
     // ---- Desconto --------------------------------------------------------
     const desconto = clinica.calcularDesconto(c1);
@@ -76,8 +73,8 @@ class Main {
 
     // ---- Prontuário ------------------------------------------------------
     const p = new Prontuario(1, dog);
-    p.diagnostico = "Otite leve";
-    p.prescricao = "Antifúngico tópico";
+    p.definirDiagnostico("Otite leve");
+    p.definirPrescricao("Antifúngico tópico");
     p.adicionarObservacao("Animal agitado durante consulta");
     p.enviarEmail();
 
@@ -94,8 +91,8 @@ class Main {
 
     estoque.alertarEstoqueBaixo();
 
-    estoque.getItens().splice(0);
-    console.log("Itens após clear externo: " + estoque.itens.length);
+    const itensExpostos = estoque.getItens();
+    console.log("Itens expostos ao código externo: " + itensExpostos.length);
 
     // ---- Relatórios ------------------------------------------------------
     clinica.gerarRelatorioConsultas();
