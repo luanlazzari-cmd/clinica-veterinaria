@@ -4,6 +4,7 @@ import { Cachorro } from "./model/Cachorro";
 import { Gato } from "./model/Gato";
 import { Prontuario } from "./model/Prontuario";
 import { Estoque } from "./model/Estoque";
+import { Medicamento } from "./model/Medicamento";
 
 class Main {
   static main(): void {
@@ -27,8 +28,8 @@ class Main {
       "cirurgiao"
     );
 
-    clinica.veterinarios.push(v1);
-    clinica.veterinarios.push(v2);
+    clinica.cadastrarVeterinario(v1);
+    clinica.cadastrarVeterinario(v2);
 
     // ---- Cadastro de animais ---------------------------------------------
     const dog = new Cachorro(
@@ -54,8 +55,8 @@ class Main {
       "55566677788"
     );
 
-    clinica.animais.push(dog);
-    clinica.animais.push(cat);
+    clinica.cadastrarAnimal(dog);
+    clinica.cadastrarAnimal(cat);
 
     // ---- Agendamento -----------------------------------------------------
     const c1 = clinica.agendarConsulta("Rex", "Dr. Carlos", new Date());
@@ -76,14 +77,14 @@ class Main {
 
     // ---- Prontuário ------------------------------------------------------
     const p = new Prontuario(1, dog);
-    p.diagnostico = "Otite leve";
-    p.prescricao = "Antifúngico tópico";
+    p.registrarDiagnostico("Otite leve");
+    p.registrarPrescricao("Antifúngico tópico");
     p.adicionarObservacao("Animal agitado durante consulta");
     p.enviarEmail();
 
     // ---- Estoque ---------------------------------------------------------
     const estoque = new Estoque();
-    const med = new Estoque.Medicamento(
+    const med = new Medicamento(
       "Amoxicilina",
       "antibiotico",
       25.0,
@@ -95,7 +96,7 @@ class Main {
     estoque.alertarEstoqueBaixo();
 
     estoque.getItens().splice(0);
-    console.log("Itens após clear externo: " + estoque.itens.length);
+    console.log("Itens após tentativa de clear externo: " + estoque.getQuantidadeItens());
 
     // ---- Relatórios ------------------------------------------------------
     clinica.gerarRelatorioConsultas();
