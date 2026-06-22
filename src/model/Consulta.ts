@@ -1,32 +1,36 @@
 import { Animal } from "./Animal";
 
+type StatusConsulta = "agendada" | "finalizada" | "cancelada";
+
 export class Consulta {
-  id: number;
-  animal: Animal;
-  veterinario: string;
-  dataHora: Date;
-  status: string;
-  motivoCancelamento?: string;
-  valorConsulta: number;
-  formaPagamento?: string;
-  pago: boolean;
+  private id: number;
+  private animal: Animal;
+  private veterinario: string;
+  private dataHora: Date;
+  private status: StatusConsulta;
+  private motivoCancelamento?: string;
+  private valorConsulta: number;
+  private formaPagamento?: string;
+  private pago: boolean;
 
   constructor(
     id: number,
     animal: Animal,
     veterinario: string,
     dataHora: Date,
-    valorConsulta: number
+    valorConsulta: number,
   ) {
-    try {
-      if (animal === null) throw new Error("animal nulo");
-      if (valorConsulta < 0) throw new Error("valor negativo");
-      if (veterinario === null || veterinario.length === 0)
-        throw new Error("sem veterinário");
-    } catch (e) {
-      console.log("Aviso: " + (e as Error).message);
+    if (!animal) {
+      throw new Error("Animal inválido");
     }
 
+    if (valorConsulta < 0) {
+      throw new Error("Valor da consulta inválido");
+    }
+
+    if (!veterinario || veterinario.trim().length === 0) {
+      throw new Error("Veterinário inválido");
+    }
     this.id = id;
     this.animal = animal;
     this.veterinario = veterinario;
@@ -36,30 +40,77 @@ export class Consulta {
     this.pago = false;
   }
 
-  registrarPagamento(forma: string): void {
-    if (
-      forma === "pix" ||
-      forma === "cartao" ||
-      forma === "dinheiro"
-    ) {
-      this.formaPagamento = forma;
-      this.pago = true;
-    } else {
-      throw new Error("Forma de pagamento inválida: " + forma);
+  public getId(): number {
+    return this.id;
+  }
+
+  public getStatus(): StatusConsulta {
+  return this.status;
+}
+
+  public getValorConsulta(): number {
+    return this.valorConsulta;
+  }
+
+  public getAnimal(): Animal {
+    return this.animal;
+  }
+
+  public getVeterinario(): string {
+    return this.veterinario;
+  }
+
+  public getDataHora(): Date {
+    return this.dataHora;
+  }
+
+  public getFormaPagamento(): string | undefined {
+    return this.formaPagamento;
+  }
+
+  public isPago(): boolean {
+    return this.pago;
+  }
+
+  public getMotivoCancelamento(): string | undefined {
+    return this.motivoCancelamento;
+  }
+
+  public setVeterinario(veterinario: string): void {
+    if (veterinario.trim().length > 0) {
+      this.veterinario = veterinario;
     }
   }
 
-  cancelar(motivo: string): void {
-    this.status = "cancelada";
+  public setStatus(status: StatusConsulta): void {
+  if (this.status === "finalizada") {
+    throw new Error("Consulta finalizada não pode ser alterada");
+  }
+
+  this.status = status;
+}
+
+  public registrarPagamento(forma: string): void {
+    const formasValidas = ["pix", "cartao", "dinheiro"];
+
+    if (!formasValidas.includes(forma)) {
+      throw new Error("Forma de pagamento inválida");
+    }
+    this.formaPagamento = forma;
+    this.pago = true;
+  }
+
+  public cancelar(motivo: string): void {
+    this.setStatus("cancelada");
     this.motivoCancelamento = motivo;
   }
 
-  imprimirResumo(): void {
+  public imprimirResumo(): void {
     console.log(
       "[Consulta #" +
         this.id +
         "] " +
-        this.animal.nome +
+        this.animal.getNome() +
         " | Vet: " +
         this.veterinario +
         " | Status: " +
@@ -67,7 +118,7 @@ export class Consulta {
         " | Valor: R$" +
         this.valorConsulta +
         " | Pago: " +
-        (this.pago ? "Sim" : "Não")
+        (this.pago ? "Sim" : "Não"),
     );
   }
 }
