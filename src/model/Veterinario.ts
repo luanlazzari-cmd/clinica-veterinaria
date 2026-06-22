@@ -20,6 +20,23 @@ export class Veterinario extends Pessoa {
     this.especialidade = especialidade;
   }
 
+  // GETTERS HERDADOS (necessários para encapsulamento funcionar no service)
+  getNome(): string {
+    return this.nome;
+  }
+
+  getCpf(): string {
+    return this.cpf;
+  }
+
+  getTelefone(): string {
+    return this.telefone;
+  }
+
+  getEmail(): string {
+    return this.email;
+  }
+
   calcularValorConsulta(tipoConsulta: string): number {
     if (this.especialidade === "clinico") {
       if (tipoConsulta === "rotina") return 150.0;

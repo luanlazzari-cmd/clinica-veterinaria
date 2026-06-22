@@ -59,7 +59,7 @@ export class Consulta {
       "[Consulta #" +
         this.id +
         "] " +
-        this.animal.nome +
+        this.animal.getNome() +
         " | Vet: " +
         this.veterinario +
         " | Status: " +
