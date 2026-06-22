@@ -1,9 +1,6 @@
 import { Animal } from "./Animal";
 
 export class Cachorro extends Animal {
-  raca: string;
-  vacinado: boolean;
-
   constructor(
     nome: string,
     idade: number,
@@ -16,17 +13,28 @@ export class Cachorro extends Animal {
     cpfDono: string
   ) {
     super(nome, idade, peso, "cachorro", porte, nomeDono, telefoneDono, cpfDono);
-    this.raca = raca;
-    this.vacinado = vacinado;
+    this._raca = raca;
+    this._vacinado = vacinado;
+  }
+
+  private readonly _raca: string;
+  private readonly _vacinado: boolean;
+
+  get raca(): string {
+    return this._raca;
+  }
+
+  get vacinado(): boolean {
+    return this._vacinado;
   }
 
   override getCategoriaVacina(): string {
-    return super.getCategoriaVacina() + (this.vacinado ? "-reforco" : "-primaria");
+    return super.getCategoriaVacina() + (this._vacinado ? "-reforco" : "-primaria");
   }
 
   override imprimirFicha(): void {
     super.imprimirFicha();
-    console.log("Raça   : " + this.raca);
-    console.log("Vacina : " + (this.vacinado ? "Em dia" : "Pendente"));
+    console.log("Raça   : " + this._raca);
+    console.log("Vacina : " + (this._vacinado ? "Em dia" : "Pendente"));
   }
 }

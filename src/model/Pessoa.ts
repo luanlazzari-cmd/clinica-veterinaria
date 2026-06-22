@@ -1,14 +1,30 @@
 export class Pessoa {
-  nome: string;
-  cpf: string;
-  telefone: string;
-  email: string;
+  constructor(
+    private readonly _nome: string,
+    private readonly _cpf: string,
+    private _telefone: string,
+    private _email: string
+  ) {}
 
-  constructor(nome: string, cpf: string, telefone: string, email: string) {
-    this.nome = nome;
-    this.cpf = cpf;
-    this.telefone = telefone;
-    this.email = email;
+  get nome(): string {
+    return this._nome;
+  }
+
+  get cpf(): string {
+    return this._cpf;
+  }
+
+  get telefone(): string {
+    return this._telefone;
+  }
+
+  get email(): string {
+    return this._email;
+  }
+
+  atualizarContato(telefone: string, email: string): void {
+    this._telefone = telefone;
+    this._email = email;
   }
 
   static validarCPF(cpf: string): boolean {
