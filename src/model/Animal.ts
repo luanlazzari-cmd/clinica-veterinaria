@@ -1,15 +1,15 @@
 type Especie = "cachorro" | "gato" | "passaro" | "reptil";
 type Porte = "pequeno" | "medio" | "grande";
 
+import { Dono } from "./Dono";
+
 export class Animal {
   nome: string;
   idade: number;
   peso: number;
   especie: string;
   porte: string;
-  nomeDono: string;
-  telefoneDono: string;
-  cpfDono: string;
+  dono: Dono;
 
   constructor(
     nome: string,
@@ -17,18 +17,14 @@ export class Animal {
     peso: number,
     especie: string,
     porte: string,
-    nomeDono: string,
-    telefoneDono: string,
-    cpfDono: string
+    dono: Dono
   ) {
     this.nome = nome;
     this.idade = idade;
     this.peso = peso;
     this.especie = especie;
     this.porte = porte;
-    this.nomeDono = nomeDono;
-    this.telefoneDono = telefoneDono;
-    this.cpfDono = cpfDono;
+    this.dono = dono;
   }
 
   getCategoriaVacina(): string {
@@ -52,11 +48,11 @@ export class Animal {
     console.log("Idade  : " + this.idade + " anos");
     console.log(
       "Dono   : " +
-        this.nomeDono +
+        this.dono.nome +
         " | CPF: " +
-        this.cpfDono +
+        this.dono.cpf +
         " | Tel: " +
-        this.telefoneDono
+        this.dono.telefone
     );
     console.log("=====================================");
   }

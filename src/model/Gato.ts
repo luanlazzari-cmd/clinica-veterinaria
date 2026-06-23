@@ -1,4 +1,5 @@
 import { Animal } from "./Animal";
+import { Dono } from "./Dono";
 
 export class Gato extends Animal {
   ehCastrado: boolean;
@@ -10,11 +11,9 @@ export class Gato extends Animal {
     peso: number,
     ehCastrado: boolean,
     pelagem: string,
-    nomeDono: string,
-    telefoneDono: string,
-    cpfDono: string
+    dono: Dono
   ) {
-    super(nome, idade, peso, "gato", "pequeno", nomeDono, telefoneDono, cpfDono);
+    super(nome, idade, peso, "gato", "pequeno", dono);
     this.ehCastrado = ehCastrado;
     this.pelagem = pelagem;
   }

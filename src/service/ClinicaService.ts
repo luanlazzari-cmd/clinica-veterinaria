@@ -65,7 +65,7 @@ export class ClinicaService {
 
         console.log(
           "SMS enviado para " +
-            c.animal.nomeDono +
+            c.animal.dono.nome +
             ": sua consulta foi cancelada. Motivo: " +
             motivo
         );

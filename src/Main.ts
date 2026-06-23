@@ -4,6 +4,7 @@ import { Cachorro } from "./model/Cachorro";
 import { Gato } from "./model/Gato";
 import { Prontuario } from "./model/Prontuario";
 import { Estoque } from "./model/Estoque";
+import { Dono } from "./model/Dono";
 
 class Main {
   static main(): void {
@@ -31,28 +32,11 @@ class Main {
     clinica.veterinarios.push(v2);
 
     // ---- Cadastro de animais ---------------------------------------------
-    const dog = new Cachorro(
-      "Rex",
-      3,
-      12.5,
-      "grande",
-      "Labrador",
-      false,
-      "João Silva",
-      "51988880001",
-      "11122233344"
-    );
+    const donoRex = new Dono("João Silva", "11122233344", "51988880001");
+    const donaMimi = new Dono("Maria Souza", "55566677788", "51988880002");
 
-    const cat = new Gato(
-      "Mimi",
-      2,
-      4.0,
-      true,
-      "curta",
-      "Maria Souza",
-      "51988880002",
-      "55566677788"
-    );
+    const dog = new Cachorro("Rex", 3, 12.5, "grande", "Labrador", false, donoRex);
+    const cat = new Gato("Mimi", 2, 4.0, true, "curta", donaMimi);
 
     clinica.animais.push(dog);
     clinica.animais.push(cat);

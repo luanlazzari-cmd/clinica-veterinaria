@@ -53,7 +53,7 @@ export class Prontuario implements Registravel {
 
   enviarEmail(): void {
     console.log(
-      "Enviando prontuário por email para " + this.animal.nomeDono
+      "Enviando prontuário por email para " + this.animal.dono.nome
     );
   }
 
