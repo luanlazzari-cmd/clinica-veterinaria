@@ -33,7 +33,7 @@ export class Veterinario extends Pessoa {
   }
 
   finalizarConsulta(c: Consulta): void {
-    c.status = "finalizada";
+    c.setStatus("finalizada");
     this.historicoConsultas.push(c);
     this.disponivel = true;
   }
