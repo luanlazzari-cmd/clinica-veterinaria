@@ -4,6 +4,7 @@ import { Cachorro } from "./model/Cachorro";
 import { Gato } from "./model/Gato";
 import { Prontuario } from "./model/Prontuario";
 import { Estoque } from "./model/Estoque";
+import { Medicamento } from "./model/Medicamento";
 
 class Main {
   static main(): void {
@@ -83,7 +84,7 @@ class Main {
 
     // ---- Estoque ---------------------------------------------------------
     const estoque = new Estoque();
-    const med = new Estoque.Medicamento(
+    const med = new Medicamento(
       "Amoxicilina",
       "antibiotico",
       25.0,
@@ -95,7 +96,7 @@ class Main {
     estoque.alertarEstoqueBaixo();
 
     estoque.getItens().splice(0);
-    console.log("Itens após clear externo: " + estoque.itens.length);
+    console.log("Itens após clear externo: " + estoque.getItens().length);
 
     // ---- Relatórios ------------------------------------------------------
     clinica.gerarRelatorioConsultas();
