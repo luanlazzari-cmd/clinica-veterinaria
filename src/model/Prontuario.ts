@@ -22,7 +22,7 @@ export class Prontuario implements Registravel {
     this.id = id;
     this.animal = animal;
     this.dataCriacao = new Date();
-    this.peso = animal.peso;
+    this.peso = animal.getPeso();
   }
 
   registrar(): void {
@@ -41,7 +41,7 @@ export class Prontuario implements Registravel {
       "Prontuário #" +
         this.id +
         " | Animal: " +
-        this.animal.nome +
+        this.animal.getNome() +
         " | Diagnóstico: " +
         this.diagnostico
     );
@@ -53,7 +53,7 @@ export class Prontuario implements Registravel {
 
   enviarEmail(): void {
     console.log(
-      "Enviando prontuário por email para " + this.animal.nomeDono
+      "Enviando prontuário por email para " + this.animal.getNomeDono()
     );
   }
 
