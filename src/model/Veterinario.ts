@@ -1,9 +1,22 @@
 import { Pessoa } from "./Pessoa";
 import { Consulta } from "./Consulta";
+import { Especialidade } from "./Especialidade";
+import { TipoConsulta } from "./TipoConsulta";
+
+const TABELA_PRECOS: Record<Especialidade, Record<TipoConsulta, number>> = {
+  [Especialidade.Clinico]: {
+    [TipoConsulta.Rotina]: 150.0,
+    [TipoConsulta.Emergencia]: 300.0,
+  },
+  [Especialidade.Cirurgiao]: {
+    [TipoConsulta.Rotina]: 250.0,
+    [TipoConsulta.Emergencia]: 500.0,
+  },
+};
 
 export class Veterinario extends Pessoa {
   crmv: string;
-  especialidade: string;
+  especialidade: Especialidade;
   historicoConsultas: Consulta[] = [];
   disponivel: boolean = true;
 
@@ -13,23 +26,14 @@ export class Veterinario extends Pessoa {
     telefone: string,
     email: string,
     crmv: string,
-    especialidade: string
-  ) {
+    especialidade: Especialidade) {
     super(nome, cpf, telefone, email);
     this.crmv = crmv;
     this.especialidade = especialidade;
   }
 
-  calcularValorConsulta(tipoConsulta: string): number {
-    if (this.especialidade === "clinico") {
-      if (tipoConsulta === "rotina") return 150.0;
-      if (tipoConsulta === "emergencia") return 300.0;
-    } else if (this.especialidade === "cirurgiao") {
-      if (tipoConsulta === "rotina") return 250.0;
-      if (tipoConsulta === "emergencia") return 500.0;
-    }
-
-    return 0.0;
+  calcularValorConsulta(tipoConsulta: TipoConsulta): number {
+    return TABELA_PRECOS[this.especialidade]?.[tipoConsulta] ?? 0.0;
   }
 
   finalizarConsulta(c: Consulta): void {

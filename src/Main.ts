@@ -4,6 +4,8 @@ import { Cachorro } from "./model/Cachorro";
 import { Gato } from "./model/Gato";
 import { Prontuario } from "./model/Prontuario";
 import { Estoque } from "./model/Estoque";
+import { Porte } from "./model/Porte";
+import { Especialidade } from "./model/Especialidade";
 
 class Main {
   static main(): void {
@@ -16,7 +18,7 @@ class Main {
       "51999990001",
       "carlos@clinica.com",
       "CRMV-1234",
-      "clinico"
+      Especialidade.Clinico
     );
     const v2 = new Veterinario(
       "Dra. Ana",
@@ -24,7 +26,7 @@ class Main {
       "51999990002",
       "ana@clinica.com",
       "CRMV-5678",
-      "cirurgiao"
+      Especialidade.Cirurgiao
     );
 
     clinica.veterinarios.push(v1);
@@ -35,7 +37,7 @@ class Main {
       "Rex",
       3,
       12.5,
-      "grande",
+      Porte.Grande,
       "Labrador",
       false,
       "João Silva",
