@@ -21,7 +21,7 @@ export class Estoque {
     }
   };
 
-  itens: InstanceType<typeof Estoque.Medicamento>[] = [];
+  private itens: InstanceType<typeof Estoque.Medicamento>[] = [];
 
   adicionar(m: InstanceType<typeof Estoque.Medicamento>): void {
     this.itens.push(m);
@@ -46,7 +46,11 @@ export class Estoque {
   }
 
   getItens(): InstanceType<typeof Estoque.Medicamento>[] {
-    return this.itens;
+    return [...this.itens];
+  }
+
+  quantidadeDeItens(): number {
+    return this.itens.length;
   }
 
   imprimirEstoque(): void {

@@ -95,7 +95,7 @@ class Main {
     estoque.alertarEstoqueBaixo();
 
     estoque.getItens().splice(0);
-    console.log("Itens após clear externo: " + estoque.itens.length);
+    console.log("Itens após clear externo: " + estoque.quantidadeDeItens());
 
     // ---- Relatórios ------------------------------------------------------
     clinica.gerarRelatorioConsultas();
