@@ -24,7 +24,7 @@ export class ClinicaService {
     }
 
     for (const v of this.veterinarios) {
-      if (v.nome === nomeVeterinario) {
+      if (v.getNome() === nomeVeterinario) {
         vet = v;
         break;
       }
@@ -131,7 +131,7 @@ export class ClinicaService {
 
   buscarVeterinario(nome: string): Veterinario | undefined {
     for (const v of this.veterinarios) {
-      if (v.nome === nome) return v;
+      if (v.getNome() === nome) return v;
     }
     
     return undefined;
