@@ -1,8 +1,8 @@
 import { Animal } from "./Animal";
 
 export class Gato extends Animal {
-  ehCastrado: boolean;
-  pelagem: string;
+  private ehCastrado: boolean;
+  private pelagem: string;
 
   constructor(
     nome: string,
@@ -18,4 +18,7 @@ export class Gato extends Animal {
     this.ehCastrado = ehCastrado;
     this.pelagem = pelagem;
   }
+
+  public isEhCastrado(): boolean { return this.ehCastrado; }
+  public getPelagem(): string { return this.pelagem; }
 }

@@ -12,19 +12,23 @@ export class ClinicaService {
   // AGENDAMENTO
   // -----------------------------------------------------------------------
 
-  agendarConsulta(nomeAnimal: string, nomeVeterinario: string, dataHora: Date): Consulta {
+  agendarConsulta(
+    nomeAnimal: string,
+    nomeVeterinario: string,
+    dataHora: Date
+  ): Consulta {
     let animal: Animal | undefined;
     let vet: Veterinario | undefined;
 
     for (const a of this.animais) {
-      if (a.nome === nomeAnimal) {
+      if (a.getNome() === nomeAnimal) {
         animal = a;
         break;
       }
     }
 
     for (const v of this.veterinarios) {
-      if (v.nome === nomeVeterinario) {
+      if (v.getNome() === nomeVeterinario) {
         vet = v;
         break;
       }
@@ -49,6 +53,7 @@ export class ClinicaService {
       dataHora,
       150.0
     );
+
     this.consultas.push(c);
 
     return c;
@@ -65,9 +70,9 @@ export class ClinicaService {
 
         console.log(
           "SMS enviado para " +
-            c.animal.nomeDono +
-            ": sua consulta foi cancelada. Motivo: " +
-            motivo
+          c.animal.getNomeDono() +
+          ": sua consulta foi cancelada. Motivo: " +
+          motivo
         );
         return;
       }
@@ -105,12 +110,13 @@ export class ClinicaService {
 
   calcularDesconto(c: Consulta): number {
     if (
-      c.animal.especie === "cachorro" &&
+      c.animal.getEspecie() === "cachorro" &&
       c.valorConsulta > 200
     ) {
       return c.valorConsulta * 0.1;
     }
-    if (c.animal.especie === "gato") {
+
+    if (c.animal.getEspecie() === "gato") {
       return c.valorConsulta * 0.05;
     }
 
@@ -123,7 +129,7 @@ export class ClinicaService {
 
   buscarAnimal(nome: string): Animal | undefined {
     for (const a of this.animais) {
-      if (a.nome === nome) return a;
+      if (a.getNome() === nome) return a;
     }
 
     return undefined;
@@ -131,9 +137,9 @@ export class ClinicaService {
 
   buscarVeterinario(nome: string): Veterinario | undefined {
     for (const v of this.veterinarios) {
-      if (v.nome === nome) return v;
+      if (v.getNome() === nome) return v;
     }
-    
+
     return undefined;
   }
 }

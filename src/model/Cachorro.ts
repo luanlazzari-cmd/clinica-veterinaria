@@ -1,8 +1,8 @@
 import { Animal } from "./Animal";
 
 export class Cachorro extends Animal {
-  raca: string;
-  vacinado: boolean;
+  private raca: string;
+  private vacinado: boolean;
 
   constructor(
     nome: string,
@@ -19,6 +19,9 @@ export class Cachorro extends Animal {
     this.raca = raca;
     this.vacinado = vacinado;
   }
+
+  public getRaca(): string { return this.raca; }
+  public isVacinado(): boolean { return this.vacinado; }
 
   override getCategoriaVacina(): string {
     return super.getCategoriaVacina() + (this.vacinado ? "-reforco" : "-primaria");
