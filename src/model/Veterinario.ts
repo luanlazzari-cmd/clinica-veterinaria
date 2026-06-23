@@ -13,8 +13,7 @@ export class Veterinario extends Pessoa {
     telefone: string,
     email: string,
     crmv: string,
-    especialidade: string
-  ) {
+    especialidade: string) {
     super(nome, cpf, telefone, email);
     this.crmv = crmv;
     this.especialidade = especialidade;
@@ -23,12 +22,11 @@ export class Veterinario extends Pessoa {
   calcularValorConsulta(tipoConsulta: string): number {
     if (this.especialidade === "clinico") {
       if (tipoConsulta === "rotina") return 150.0;
-      if (tipoConsulta === "emergencia") return 300.0;
+      return 300.0;
     } else if (this.especialidade === "cirurgiao") {
       if (tipoConsulta === "rotina") return 250.0;
-      if (tipoConsulta === "emergencia") return 500.0;
+      return 500.0;
     }
-
     return 0.0;
   }
 
